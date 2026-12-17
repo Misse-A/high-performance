@@ -1,0 +1,19 @@
+{
+  "name": "High Performance — Tennis & Padel",
+  "short_name": "High Perf",
+  "description": "High Performance Tennis & Padel Coaching, Dispatch & Analytics",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#032440",
+  "theme_color": "#024982",
+  "icons": [
+    {
+      "src": "https://misse-a.github.io/kesflow/kesflow-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

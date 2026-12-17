@@ -1,0 +1,2494 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>High Perf — Tennis &amp; Padel</title>
+
+  <!-- PWA Metadata ("High Perf") -->
+  <meta name="application-name" content="High Perf" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="High Perf" />
+  <meta name="theme-color" content="#024982" />
+  <link rel="manifest" href="./manifest.json" id="pwaManifestLink" />
+  <link rel="icon" type="image/svg+xml" href="https://misse-a.github.io/kesflow/kesflow-logo.svg" />
+  <link rel="apple-touch-icon" href="https://misse-a.github.io/kesflow/kesflow-logo.svg" id="appleTouchIconLink" />
+
+  <!-- Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- jsPDF & AutoTable for Executive Letterhead PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: ['selector', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          colors: {
+            hp: {
+              navy: '#024982',
+              navyDeep: '#022646',
+              crimson: '#E11D38'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       PREMIUM CALM DESIGN SYSTEM — GENEROUS SPACING & REFINED HIERARCHY
+       ========================================================================== */
+    :root,
+    [data-theme="light"] {
+      --bg-outer: #E8EEF6;
+      --bg-app: #F8FAFD;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F5FA;
+      --bg-input: #F8FAFD;
+      --bg-header: rgba(248, 250, 253, 0.88);
+      --bg-nav: rgba(255, 255, 255, 0.94);
+      --border-hairline: rgba(15, 23, 42, 0.07);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #94A3B8;
+      --brand-navy: #024982;
+      --brand-navy-tint: rgba(2, 73, 130, 0.08);
+      --brand-navy-text: #024982;
+      --brand-crimson: #E11D38;
+      --brand-crimson-tint: rgba(225, 29, 56, 0.09);
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.02), 0 12px 28px -10px rgba(2, 38, 70, 0.06);
+      --shadow-hero: 0 22px 44px -14px rgba(2, 73, 130, 0.36);
+      --shadow-nav: 0 18px 42px -10px rgba(15, 23, 42, 0.14);
+      --chart-grid: rgba(15, 23, 42, 0.06);
+      --chart-track: #EDF2F8;
+      --shimmer-base: #E8EFF7;
+      --shimmer-highlight: #F8FBFF;
+    }
+
+    [data-theme="dark"] {
+      --bg-outer: #050810;
+      --bg-app: #0A0F1C;
+      --bg-card: #111827;
+      --bg-subtle: #182235;
+      --bg-input: #0F172A;
+      --bg-header: rgba(10, 15, 28, 0.88);
+      --bg-nav: rgba(17, 24, 39, 0.94);
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --brand-navy: #0B63B0;
+      --brand-navy-tint: rgba(56, 189, 248, 0.13);
+      --brand-navy-text: #38BDF8;
+      --brand-crimson: #F43F5E;
+      --brand-crimson-tint: rgba(244, 63, 94, 0.15);
+      --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.3), 0 16px 32px -12px rgba(0, 0, 0, 0.55);
+      --shadow-hero: 0 24px 48px -14px rgba(0, 0, 0, 0.75);
+      --shadow-nav: 0 24px 48px -8px rgba(0, 0, 0, 0.82);
+      --chart-grid: rgba(255, 255, 255, 0.07);
+      --chart-track: #1B273D;
+      --shimmer-base: #162033;
+      --shimmer-highlight: #21304D;
+    }
+
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg-outer);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: var(--bg-app);
+      overflow-x: hidden;
+      transition: background-color 0.25s ease;
+    }
+
+    @media (min-width: 640px) {
+      body { padding: 24px 0; }
+      .app-shell {
+        min-height: calc(100vh - 48px);
+        border-radius: 40px;
+        box-shadow: 0 0 0 1px var(--border-hairline), 0 32px 80px -20px rgba(2, 73, 130, 0.20);
+      }
+    }
+
+    .premium-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .glass-header {
+      background: var(--bg-header);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .glass-nav {
+      background: var(--bg-nav);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-nav);
+    }
+
+    .surface-subtle { background: var(--bg-subtle); }
+    .surface-solid { background: var(--bg-card); }
+    .text-main { color: var(--text-primary); }
+    .text-sub { color: var(--text-secondary); }
+    .text-mute { color: var(--text-muted); }
+    .text-brand-navy { color: var(--brand-navy-text); }
+    .border-hairline { border-color: var(--border-hairline); }
+
+    .hero-upnext-card {
+      background: linear-gradient(140deg, #065799 0%, #024276 54%, #022444 100%);
+      border-radius: 26px;
+      box-shadow: var(--shadow-hero);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-upnext-card::before {
+      content: '';
+      position: absolute;
+      top: -70px;
+      right: -40px;
+      width: 220px;
+      height: 220px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+    }
+
+    .modern-input {
+      background: var(--bg-input);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      color: var(--text-primary);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+    .modern-input::placeholder { color: var(--text-muted); }
+    .modern-input:focus {
+      outline: none;
+      background: var(--bg-card);
+      border-color: #024982;
+      box-shadow: 0 0 0 3.5px rgba(2, 73, 130, 0.12);
+    }
+
+    @keyframes shimmerSweep {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .skeleton {
+      background: linear-gradient(90deg, var(--shimmer-base) 25%, var(--shimmer-highlight) 50%, var(--shimmer-base) 75%);
+      background-size: 200% 100%;
+      animation: shimmerSweep 1.4s infinite linear;
+      border-radius: 14px;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-animate { animation: fadeSlideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    @keyframes sheetRise {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .sheet-animate { animation: sheetRise 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    @keyframes drawSpline {
+      from { stroke-dashoffset: 650; }
+      to { stroke-dashoffset: 0; }
+    }
+    .spline-animate { stroke-dasharray: 650; animation: drawSpline 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    @keyframes growBarY {
+      from { transform: scaleY(0); opacity: 0.2; }
+      to { transform: scaleY(1); opacity: 1; }
+    }
+    .bar-grow { transform-origin: bottom; animation: growBarY 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+
+<body>
+  <div class="app-shell flex flex-col justify-between">
+
+    <!-- ======================================================================
+         SUBTLE BROWSER INSTALL PROMPT ("High Perf")
+         ====================================================================== -->
+    <div id="pwaInstallBanner" class="hidden sticky top-0 z-50 px-5 pt-3">
+      <div class="rounded-2xl bg-[#022646] text-white px-4 py-3 shadow-lg flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-white p-1.5 shrink-0 flex items-center justify-center">
+            <img src="https://misse-a.github.io/kesflow/kesflow-logo.svg" alt="High Perf" class="w-full h-full object-contain" />
+          </div>
+          <div class="min-w-0">
+            <p class="font-display font-bold text-[13px] leading-tight truncate">Install High Perf</p>
+            <p id="pwaBannerSub" class="text-[11px] text-slate-300 truncate">Save app to your home screen</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="triggerPwaInstall()" class="px-3 py-1.5 rounded-xl bg-[#E11D38] text-white font-display font-bold text-[11.5px]">
+            Install
+          </button>
+          <button type="button" onclick="dismissPwaBanner()" aria-label="Close" class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-xs">✕</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         MINIMAL, BREATHABLE LOGIN SCREEN (LOGO + SIGN IN + FORGOT PIN ONLY)
+         (Triple-tap the logo anytime if you want to update the Google Sheet URL)
+         ====================================================================== -->
+    <section id="authGateScreen" class="flex-1 flex flex-col justify-center px-7 py-12">
+      <div class="text-center mb-9">
+        <div
+          onclick="handleLogoSecretTap()"
+          title="High Performance"
+          class="w-20 h-20 rounded-[26px] surface-solid border border-hairline shadow-sm mx-auto p-3.5 flex items-center justify-center cursor-pointer active:scale-95 transition"
+        >
+          <img
+            id="brandLogoAuth"
+            src="https://misse-a.github.io/kesflow/kesflow-logo.svg"
+            alt="High Performance"
+            class="w-full h-full object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          />
+          <span class="hidden font-display font-extrabold text-xl text-[#024982]">HP</span>
+        </div>
+
+        <h1 class="font-display font-extrabold text-[22px] tracking-[-0.025em] text-main mt-5">
+          High Performance
+        </h1>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-mute mt-1">
+          Tennis &amp; Padel
+        </p>
+      </div>
+
+      <div class="premium-card p-6 sm:p-7 space-y-5">
+        <form id="loginForm" onsubmit="submitPinLogin(event)" class="space-y-4">
+          <div>
+            <label for="loginIdentifier" class="block text-[12px] font-semibold text-sub mb-2">
+              Username or Email
+            </label>
+            <input
+              id="loginIdentifier"
+              type="text"
+              required
+              autocomplete="username"
+              placeholder="Enter your name or email"
+              class="w-full px-4 py-3.5 modern-input text-[14.5px] font-medium"
+            />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label for="loginPin" class="text-[12px] font-semibold text-sub">
+                PIN
+              </label>
+              <button
+                type="button"
+                onclick="togglePinVisibility('loginPin', 'loginPinEye')"
+                id="loginPinEye"
+                class="text-[12px] font-semibold text-brand-navy hover:underline"
+              >
+                Show
+              </button>
+            </div>
+            <input
+              id="loginPin"
+              type="password"
+              required
+              minlength="4"
+              maxlength="6"
+              pattern="[A-Za-z0-9]{4,6}"
+              oninput="this.value = this.value.replace(/[^A-Za-z0-9]/g, '').slice(0, 6)"
+              autocomplete="current-password"
+              placeholder="4–6 characters"
+              class="w-full px-4 py-3.5 modern-input text-[16px] font-bold tracking-[0.25em] uppercase placeholder:tracking-normal placeholder:font-normal placeholder:normal-case"
+            />
+          </div>
+
+          <div class="flex items-center gap-2.5 pt-2">
+            <button
+              type="submit"
+              id="loginSubmitBtn"
+              class="flex-1 h-[50px] rounded-2xl bg-[#024982] hover:bg-[#013865] text-white font-display font-bold text-[14.5px] shadow-md shadow-[#024982]/20 active:scale-[0.99] transition"
+            >
+              Sign In
+            </button>
+
+            <button
+              type="button"
+              onclick="loginWithBiometrics()"
+              title="Biometric Sign In"
+              aria-label="Biometric Sign In"
+              class="w-[50px] h-[50px] rounded-2xl surface-subtle border border-hairline text-sub hover:text-main active:scale-95 transition flex items-center justify-center shrink-0"
+            >
+              <svg class="w-5 h-5 text-[#E11D38]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4" />
+              </svg>
+            </button>
+          </div>
+        </form>
+
+        <div class="text-center pt-1">
+          <button
+            type="button"
+            onclick="openResetModal()"
+            class="text-[13px] font-semibold text-brand-navy hover:underline"
+          >
+            Forgot PIN or First-Time Coach Setup?
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         AUTHENTICATED WORKSPACE
+         ====================================================================== -->
+    <div id="authenticatedApp" class="hidden flex-1 flex flex-col justify-between">
+
+      <!-- CLEAN TOP HEADER -->
+      <header class="sticky top-0 z-30 glass-header px-6 py-4">
+        <div class="flex items-center justify-between gap-3">
+          <button type="button" onclick="switchTab('home')" class="flex items-center gap-3.5 text-left focus:outline-none">
+            <div class="w-10 h-10 rounded-2xl surface-solid border border-hairline flex items-center justify-center p-1.5 shadow-2xs">
+              <img
+                src="https://misse-a.github.io/kesflow/kesflow-logo.svg"
+                alt="High Performance"
+                class="w-full h-full object-contain"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <span class="hidden font-display font-extrabold text-xs text-[#024982]">HP</span>
+            </div>
+            <div>
+              <div class="font-display font-bold text-[15px] leading-tight text-main">
+                High Performance
+              </div>
+              <div class="text-[10px] font-semibold uppercase tracking-[0.18em] text-mute mt-0.5">
+                Tennis &amp; Padel
+              </div>
+            </div>
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="refreshFromDatabase(true)" title="Sync" class="w-10 h-10 rounded-2xl surface-solid border border-hairline flex items-center justify-center text-sub hover:text-main active:scale-95 transition">
+              <svg id="syncSpinIcon" class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+            </button>
+
+            <button type="button" onclick="toggleSearchSheet()" aria-label="Search" class="w-10 h-10 rounded-2xl surface-solid border border-hairline flex items-center justify-center text-sub hover:text-main active:scale-95 transition">
+              <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7.5"></circle>
+                <path stroke-linecap="round" d="M20 20l-3.8-3.8"></path>
+              </svg>
+            </button>
+
+            <div class="relative">
+              <button type="button" id="headerNotifBtn" onclick="toggleNotifPopover(event)" aria-label="Notifications" class="relative w-10 h-10 rounded-2xl surface-solid border border-hairline flex items-center justify-center text-sub hover:text-main active:scale-95 transition">
+                <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 00-4-5.66V5a2 2 0 10-4 0v.34A6 6 0 006 11v3.2c0 .53-.21 1.04-.59 1.4L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                </svg>
+                <span id="notifDot" class="hidden absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-[#E11D38]"></span>
+              </button>
+
+              <div id="notifPopover" class="hidden absolute right-0 mt-2.5 w-[320px] rounded-3xl surface-solid border border-hairline shadow-2xl z-50 overflow-hidden">
+                <div class="px-4 py-3.5 border-b border-hairline flex items-center justify-between">
+                  <span class="font-display font-bold text-[13px] text-main">Notifications</span>
+                  <div class="flex items-center gap-2.5">
+                    <button type="button" id="popoverSendAlertBtn" onclick="openNotifyCoachModal()" class="hidden px-2.5 py-1 rounded-lg bg-[#024982] text-white text-[11px] font-bold">
+                      + Notify
+                    </button>
+                    <button type="button" onclick="markNotificationsRead()" class="text-[11.5px] font-semibold text-brand-navy hover:underline">
+                      Mark read
+                    </button>
+                  </div>
+                </div>
+                <div id="notifItemsContainer" class="max-h-72 overflow-y-auto divide-y divide-slate-200/50 dark:divide-slate-800"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="searchDrawer" class="hidden pt-3.5">
+          <div class="relative flex items-center">
+            <input id="globalSearchInput" type="text" oninput="renderGlobalSearch(this.value)" placeholder="Search player, coach, or court..." class="w-full pl-4 pr-16 py-2.5 modern-input text-[13.5px]" />
+            <button type="button" onclick="closeSearchSheet()" class="absolute right-2 px-3 py-1 rounded-xl text-[11.5px] font-semibold text-sub surface-subtle">Close</button>
+          </div>
+          <div id="globalSearchResults" class="hidden mt-2 rounded-2xl surface-solid border border-hairline shadow-xl max-h-64 overflow-y-auto divide-y divide-slate-200/40 dark:divide-slate-800"></div>
+        </div>
+      </header>
+
+      <!-- MAIN SCROLLABLE BODY (SPACIOUS 24PX RHYTHM) -->
+      <main class="flex-1 px-6 pt-6 pb-32">
+
+        <!-- ==================================================================
+             TAB 1: HOME
+             ================================================================== -->
+        <section id="tab-home" class="tab-animate space-y-6">
+          <div>
+            <div class="flex items-center justify-between">
+              <p class="text-[14px] font-medium text-sub">
+                Hello, <span id="greetingUsername" class="text-main font-semibold">Coach</span>
+              </p>
+              <span id="roleHeaderChip" class="text-[10.5px] font-bold uppercase tracking-wider px-3 py-1 rounded-full" style="background: var(--brand-navy-tint); color: var(--brand-navy-text);">
+                COACH
+              </span>
+            </div>
+            <h1 id="homeHeadline" class="font-display font-extrabold text-[24px] leading-snug tracking-[-0.025em] text-main mt-1.5">
+              Your Schedule
+            </h1>
+          </div>
+
+          <!-- Optional 1-Tap WhatsApp Dispatch Banner -->
+          <div id="whatsappQuickStrip" class="hidden rounded-2xl bg-emerald-600 text-white p-4 shadow-md flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="font-display font-bold text-[13px]">WhatsApp <span id="waStripCoachName">Coach</span></p>
+              <p id="waStripSub" class="text-[11.5px] text-emerald-100 truncate mt-0.5">Send pre-filled lesson brief</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <a id="waStripLink" href="#" target="_blank" rel="noopener" onclick="hideWhatsappStrip()" class="px-3.5 py-2 rounded-xl bg-white text-emerald-700 font-display font-bold text-[12px]">
+                Send
+              </a>
+              <button type="button" onclick="hideWhatsappStrip()" class="w-7 h-7 rounded-lg bg-white/15 flex items-center justify-center text-xs">✕</button>
+            </div>
+          </div>
+
+          <!-- Up Next Hero Card -->
+          <div id="upNextHeroWrapper"></div>
+
+          <!-- Spacious Performance Pulse Card -->
+          <div class="premium-card p-6 space-y-5">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-mute">Overview</p>
+                <h2 id="homePulseTitle" class="font-display font-bold text-[16px] text-main mt-0.5">Activity Pulse</h2>
+              </div>
+              <div class="inline-flex rounded-xl p-1 surface-subtle text-[11.5px] font-semibold">
+                <button type="button" id="homeChartMode_activity" onclick="setHomeChartMode('activity')" class="px-3 py-1 rounded-lg bg-[#024982] text-white transition">7 Days</button>
+                <button type="button" id="homeChartMode_split" onclick="setHomeChartMode('split')" class="px-3 py-1 rounded-lg text-sub transition">Mix</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3">
+              <div class="rounded-2xl surface-subtle p-3.5">
+                <p class="text-[11px] font-medium text-sub">Sessions</p>
+                <p id="homeSumSessions" class="font-display font-extrabold text-[20px] text-main tabular-nums mt-1">0</p>
+              </div>
+              <div class="rounded-2xl surface-subtle p-3.5">
+                <p class="text-[11px] font-medium text-sub">Hours</p>
+                <p id="homeSumHours" class="font-display font-extrabold text-[20px] text-brand-navy tabular-nums mt-1">0.0h</p>
+              </div>
+              <div class="rounded-2xl surface-subtle p-3.5">
+                <p class="text-[11px] font-medium text-sub">Upcoming</p>
+                <p id="homeSumUpcoming" class="font-display font-extrabold text-[20px] text-[#E11D38] tabular-nums mt-1">0</p>
+              </div>
+            </div>
+
+            <div id="homeSummaryGraphStage" class="pt-1 select-none"></div>
+
+            <div id="homeGraphTooltip" class="pt-3 border-t border-hairline flex items-center justify-between text-[12px] text-sub tabular-nums">
+              <span>Tap any day to inspect</span>
+              <span class="font-semibold text-brand-navy">Live</span>
+            </div>
+          </div>
+
+          <!-- Clean Schedule List -->
+          <div class="premium-card p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="font-display font-bold text-[16px] text-main">Recent &amp; Upcoming</h2>
+              <button type="button" id="viewAllLogBtn" onclick="toggleHomeLogExpand()" class="px-3 py-1 rounded-full text-[12px] font-semibold text-brand-navy" style="background: var(--brand-navy-tint);">
+                View All
+              </button>
+            </div>
+            <div id="homeLessonLogList" class="divide-y divide-slate-200/60 dark:divide-slate-800"></div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             TAB 2: NEW / ASSIGN / EDIT LESSON
+             ================================================================== -->
+        <section id="tab-new" class="hidden tab-animate space-y-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <p id="newTabEyebrow" class="text-[11px] font-bold uppercase tracking-wider text-[#E11D38]">Session Entry</p>
+              <h1 id="newTabTitle" class="font-display font-extrabold text-[24px] tracking-[-0.025em] text-main mt-0.5">Register Lesson</h1>
+            </div>
+            <button type="button" id="cancelEditLessonBtn" onclick="resetLessonFormMode()" class="hidden px-3.5 py-1.5 rounded-xl surface-subtle text-[12px] font-semibold text-[#E11D38]">
+              Cancel Edit
+            </button>
+          </div>
+
+          <form id="newLessonForm" onsubmit="submitLessonForm(event)" class="premium-card p-6 space-y-5">
+            <input type="hidden" id="editingLessonId" value="" />
+
+            <div>
+              <label class="block text-[12px] font-semibold text-sub mb-2">Discipline</label>
+              <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl surface-subtle">
+                <button type="button" id="sportBtnTennis" onclick="selectFormSport('TENNIS')" class="py-2.5 rounded-xl text-[13.5px] font-bold bg-[#024982] text-white transition">Tennis</button>
+                <button type="button" id="sportBtnPadel" onclick="selectFormSport('PADEL')" class="py-2.5 rounded-xl text-[13.5px] font-bold text-sub transition">Padel</button>
+              </div>
+            </div>
+
+            <div id="adminAssignCoachWrap" class="hidden space-y-2.5">
+              <label for="nlAssignedCoach" class="block text-[12px] font-semibold text-sub">Assign Coach</label>
+              <select id="nlAssignedCoach" class="w-full px-4 py-3 modern-input text-[14px] font-medium"></select>
+              <label class="flex items-center gap-2.5 text-[12.5px] text-sub pt-0.5 cursor-pointer">
+                <input id="nlSendWhatsappCheck" type="checkbox" checked class="rounded text-emerald-600" />
+                <span>Offer WhatsApp brief after saving</span>
+              </label>
+            </div>
+
+            <div class="space-y-2.5">
+              <label for="nlClient" class="block text-[12px] font-semibold text-sub">Player</label>
+              <input id="nlClient" type="text" required placeholder="Player full name" class="w-full px-4 py-3 modern-input text-[14px]" />
+              <input id="nlPlayerContact" type="text" placeholder="Phone or note (optional)" class="w-full px-4 py-2.5 modern-input text-[13px]" />
+            </div>
+
+            <div>
+              <label for="nlLocation" class="block text-[12px] font-semibold text-sub mb-2">Court / Location</label>
+              <input id="nlLocation" type="text" list="courtSuggestionsList" required placeholder="e.g. Center Court 1" class="w-full px-4 py-3 modern-input text-[14px]" />
+              <datalist id="courtSuggestionsList">
+                <option value="Center Court 1"></option>
+                <option value="Padel Glass Arena A"></option>
+                <option value="Karen Country Club — Court 2"></option>
+                <option value="Red Clay Show Court"></option>
+                <option value="Muthaiga Padel Panorama 1"></option>
+              </datalist>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3.5">
+              <div>
+                <label for="nlDate" class="block text-[12px] font-semibold text-sub mb-2">Date</label>
+                <input id="nlDate" type="date" required class="w-full px-3.5 py-3 modern-input text-[13.5px] font-medium tabular-nums" />
+              </div>
+              <div>
+                <label for="nlTime" class="block text-[12px] font-semibold text-sub mb-2">Start Time</label>
+                <input id="nlTime" type="time" required value="16:00" class="w-full px-3.5 py-3 modern-input text-[13.5px] font-medium tabular-nums" />
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label class="text-[12px] font-semibold text-sub">Duration</label>
+                <span id="durationReadoutLabel" class="text-[12px] font-bold text-brand-navy tabular-nums">60 mins</span>
+              </div>
+              <div class="grid grid-cols-4 gap-2">
+                <button type="button" onclick="selectDurationChip(45)" data-dur="45" class="dur-chip py-2.5 rounded-xl text-[13px] font-semibold surface-subtle text-sub">45m</button>
+                <button type="button" onclick="selectDurationChip(60)" data-dur="60" class="dur-chip py-2.5 rounded-xl text-[13px] font-semibold bg-[#024982] text-white">60m</button>
+                <button type="button" onclick="selectDurationChip(90)" data-dur="90" class="dur-chip py-2.5 rounded-xl text-[13px] font-semibold surface-subtle text-sub">90m</button>
+                <button type="button" onclick="selectDurationChip(120)" data-dur="120" class="dur-chip py-2.5 rounded-xl text-[13px] font-semibold surface-subtle text-sub">120m</button>
+              </div>
+            </div>
+
+            <div id="adminExtraFieldsWrap" class="hidden space-y-4 pt-4 border-t border-hairline">
+              <div>
+                <label for="nlFormat" class="block text-[12px] font-semibold text-sub mb-2">Format</label>
+                <select id="nlFormat" class="w-full px-4 py-3 modern-input text-[14px]">
+                  <option value="1-on-1 Private">1-on-1 Private</option>
+                  <option value="Semi-Private">Semi-Private</option>
+                  <option value="Group Clinic">Group Clinic</option>
+                  <option value="Academy Squad">Academy Squad</option>
+                </select>
+              </div>
+              <div>
+                <label for="nlInstructions" class="block text-[12px] font-semibold text-sub mb-2">Coaching Brief</label>
+                <textarea id="nlInstructions" rows="3" placeholder="Optional tactical notes..." class="w-full px-4 py-3 modern-input text-[13.5px] resize-none"></textarea>
+              </div>
+            </div>
+
+            <button type="submit" id="newLessonSubmitBtn" class="w-full h-[50px] rounded-2xl bg-[#024982] hover:bg-[#013865] text-white font-display font-bold text-[14.5px] shadow-md shadow-[#024982]/20 transition">
+              <span id="newLessonSubmitText">Save Lesson</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- ==================================================================
+             TAB 3: BROADCAST TEAM CHAT
+             ================================================================== -->
+        <section id="tab-chat" class="hidden tab-animate">
+          <div class="premium-card overflow-hidden flex flex-col h-[calc(100vh-225px)] min-h-[480px]">
+            <div class="px-5 py-4 border-b border-hairline flex items-center justify-between">
+              <div>
+                <h2 class="font-display font-bold text-[15.5px] text-main">Team Broadcast</h2>
+                <p class="text-[11.5px] text-sub">Shared with all coaches &amp; admins</p>
+              </div>
+              <button type="button" onclick="pollBroadcastChat(true)" class="px-3 py-1.5 rounded-xl surface-subtle text-[12px] font-semibold text-brand-navy">
+                Refresh
+              </button>
+            </div>
+
+            <div id="broadcastChatStream" class="flex-1 overflow-y-auto p-5 space-y-3.5 surface-subtle"></div>
+
+            <form onsubmit="sendBroadcastMessage(event)" class="p-3.5 border-t border-hairline surface-solid flex items-center gap-2.5">
+              <input id="broadcastChatInput" type="text" required placeholder="Message all team members..." class="flex-1 px-4 py-3 modern-input text-[13.5px]" />
+              <button type="submit" aria-label="Send" class="w-11 h-11 rounded-2xl bg-[#024982] text-white flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             TAB 4: REPORTS & OFFICIAL LETTERHEAD EXPORT
+             ================================================================== -->
+        <section id="tab-reports" class="hidden tab-animate space-y-6">
+          <div class="flex items-end justify-between">
+            <div>
+              <p id="reportsScopeEyebrow" class="text-[11px] font-bold uppercase tracking-wider text-[#E11D38]">Reports</p>
+              <h1 class="font-display font-extrabold text-[24px] tracking-[-0.025em] text-main mt-0.5">Analytics &amp; Ledger</h1>
+            </div>
+            <button type="button" onclick="exportLetterheadPDF()" class="px-4 py-2.5 rounded-2xl bg-[#024982] hover:bg-[#013865] text-white text-[12.5px] font-display font-bold shadow-sm flex items-center gap-2 active:scale-95 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M6 20h12a2 2 0 002-2V8l-6-6H6a2 2 0 00-2 2v14a2 2 0 002 2z" />
+              </svg>
+              <span>Export PDF</span>
+            </button>
+          </div>
+
+          <!-- In-App Official Letterhead Summary Preview Card -->
+          <div class="premium-card p-6 space-y-4 border-t-4 border-t-[#024982]">
+            <div class="flex items-center justify-between gap-3 pb-4 border-b border-hairline">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl surface-subtle p-1.5 flex items-center justify-center border border-hairline">
+                  <img src="https://misse-a.github.io/kesflow/kesflow-logo.svg" alt="Logo" class="w-full h-full object-contain" />
+                </div>
+                <div>
+                  <h2 class="font-display font-extrabold text-[14.5px] text-main tracking-tight">HIGH PERFORMANCE</h2>
+                  <p class="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-sub">Official Coaching Statement</p>
+                </div>
+              </div>
+              <span id="letterheadPeriodLabel" class="text-[11px] font-semibold text-brand-navy tabular-nums">All Dates</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3">
+              <div>
+                <p class="text-[11px] text-sub">Sessions</p>
+                <p id="repKpiLessons" class="font-display font-extrabold text-[22px] text-main tabular-nums mt-0.5">0</p>
+              </div>
+              <div>
+                <p class="text-[11px] text-sub">Court Hours</p>
+                <p id="repKpiHours" class="font-display font-extrabold text-[22px] text-brand-navy tabular-nums mt-0.5">0.0</p>
+              </div>
+              <div>
+                <p class="text-[11px] text-sub">T / P Split</p>
+                <p id="repKpiSplit" class="font-display font-extrabold text-[19px] text-main tabular-nums mt-1">0/0%</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clean Filters Card -->
+          <div class="premium-card p-5 space-y-4">
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+              <button type="button" onclick="setReportPreset('7days')" id="repPreset_7days" class="rep-pill shrink-0 px-3.5 py-1.5 rounded-full text-[12px] font-semibold surface-subtle text-sub">Last 7 Days</button>
+              <button type="button" onclick="setReportPreset('month')" id="repPreset_month" class="rep-pill shrink-0 px-3.5 py-1.5 rounded-full text-[12px] font-semibold surface-subtle text-sub">This Month</button>
+              <button type="button" onclick="setReportPreset('all')" id="repPreset_all" class="rep-pill shrink-0 px-3.5 py-1.5 rounded-full text-[12px] font-semibold bg-[#024982] text-white">All Time</button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-medium text-sub mb-1">From</label>
+                <input type="date" id="repFromDate" value="2025-01-01" onchange="onCustomRangeEdit()" class="w-full px-3 py-2.5 modern-input text-[12.5px] tabular-nums" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-sub mb-1">To</label>
+                <input type="date" id="repToDate" value="2027-12-31" onchange="onCustomRangeEdit()" class="w-full px-3 py-2.5 modern-input text-[12.5px] tabular-nums" />
+              </div>
+            </div>
+
+            <div id="adminAdvancedFiltersBox" class="hidden grid grid-cols-2 gap-3 pt-1">
+              <div>
+                <label class="block text-[11px] font-medium text-sub mb-1">Coach</label>
+                <select id="adminFilterCoach" onchange="renderReportsTab()" class="w-full px-3 py-2.5 modern-input text-[12.5px]">
+                  <option value="ALL">All Coaches</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-sub mb-1">Player</label>
+                <select id="adminFilterPlayer" onchange="renderReportsTab()" class="w-full px-3 py-2.5 modern-input text-[12.5px]">
+                  <option value="ALL">All Players</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 pt-1">
+              <input type="text" id="reportKeywordSearch" oninput="renderReportsTab()" placeholder="Filter by player or court..." class="flex-1 px-3.5 py-2 modern-input text-[13px]" />
+              <div class="inline-flex rounded-xl surface-subtle p-1 shrink-0 text-[11.5px] font-semibold">
+                <button type="button" onclick="setReportSport('ALL')" id="repSport_ALL" class="px-2.5 py-1 rounded-lg bg-[#024982] text-white">All</button>
+                <button type="button" onclick="setReportSport('TENNIS')" id="repSport_TENNIS" class="px-2.5 py-1 rounded-lg text-sub">Ten</button>
+                <button type="button" onclick="setReportSport('PADEL')" id="repSport_PADEL" class="px-2.5 py-1 rounded-lg text-sub">Pad</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hours Distribution Chart -->
+          <div class="premium-card p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-display font-bold text-[15.5px] text-main">Hours Distribution</h3>
+              <div class="flex items-center gap-3 text-[11.5px] font-medium text-sub">
+                <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-full bg-[#024982] inline-block"></i>Tennis</span>
+                <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-full bg-[#E11D38] inline-block"></i>Padel</span>
+              </div>
+            </div>
+            <div id="activityBarChartContainer" class="pt-2"></div>
+          </div>
+
+          <!-- Admin Coach Workload -->
+          <div id="adminCoachLeaderboardCard" class="hidden premium-card p-6 space-y-3.5">
+            <h3 class="font-display font-bold text-[15.5px] text-main">Coach Workload</h3>
+            <div id="adminCoachBarsList" class="space-y-3"></div>
+          </div>
+
+          <!-- Filtered Ledger -->
+          <div class="premium-card p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-display font-bold text-[15.5px] text-main">Session Ledger</h3>
+              <span id="repHistoryCount" class="text-[12px] font-medium text-mute tabular-nums">0 sessions</span>
+            </div>
+            <div id="reportsHistoryList" class="divide-y divide-slate-200/60 dark:divide-slate-800"></div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             TAB 5: PROFILE
+             ================================================================== -->
+        <section id="tab-profile" class="hidden tab-animate space-y-6">
+          <div class="premium-card p-6 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-4 min-w-0">
+              <div class="relative">
+                <div id="profileAvatarInitials" class="w-14 h-14 rounded-2xl bg-[#024982] text-white font-display font-extrabold text-lg flex items-center justify-center">HP</div>
+                <span id="profileRoleBadgeSmall" class="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-md bg-[#E11D38] text-white text-[9px] font-bold uppercase ring-2 ring-white dark:ring-slate-900">COACH</span>
+              </div>
+              <div class="min-w-0">
+                <h1 id="profileDisplayName" class="font-display font-bold text-[18px] text-main truncate">Coach</h1>
+                <p id="profileEmailLabel" class="text-[12.5px] text-sub truncate">coach@highperf.com</p>
+              </div>
+            </div>
+            <button type="button" onclick="signOutUser()" class="px-3.5 py-2 rounded-xl surface-subtle text-[12px] font-semibold text-[#E11D38]">
+              Sign Out
+            </button>
+          </div>
+
+          <!-- Admin Dispatch Alert -->
+          <div id="adminNotifyCoachCard" class="hidden premium-card p-6 flex items-center justify-between gap-3">
+            <div>
+              <h2 class="font-display font-bold text-[15.5px] text-main">Notify Coaches</h2>
+              <p class="text-[12.5px] text-sub mt-0.5">Send in-app alert, email, or WhatsApp</p>
+            </div>
+            <button type="button" onclick="openNotifyCoachModal()" class="px-4 py-2.5 rounded-xl bg-[#024982] text-white font-display font-bold text-[12.5px] shrink-0">
+              Send Alert
+            </button>
+          </div>
+
+          <!-- Admin Onboard Coach -->
+          <div id="adminAddCoachCard" class="hidden premium-card p-6 space-y-4">
+            <div>
+              <h2 class="font-display font-bold text-[15.5px] text-main">Add New Coach</h2>
+              <p class="text-[12.5px] text-sub mt-0.5">Coach sets their own 4–6 character PIN on first login.</p>
+            </div>
+            <form onsubmit="handleAdminAddCoach(event)" class="space-y-3">
+              <input id="newCoachName" type="text" required placeholder="Full Name" class="w-full px-4 py-3 modern-input text-[13.5px]" />
+              <input id="newCoachEmail" type="email" required placeholder="Email address" class="w-full px-4 py-3 modern-input text-[13.5px]" />
+              <div class="flex gap-2.5">
+                <input id="newCoachPhone" type="tel" placeholder="WhatsApp (e.g. 2547...)" class="flex-1 px-4 py-3 modern-input text-[13.5px]" />
+                <button type="submit" class="px-5 py-3 rounded-2xl bg-[#024982] text-white font-display font-bold text-[13px] shrink-0">
+                  Add
+                </button>
+              </div>
+            </form>
+            <div class="pt-3 border-t border-hairline space-y-2" id="adminCoachRosterList"></div>
+          </div>
+
+          <!-- Biometrics & App Install -->
+          <div class="premium-card divide-y divide-slate-200/60 dark:divide-slate-800">
+            <div class="p-5 flex items-center justify-between gap-3">
+              <div>
+                <h2 class="font-display font-bold text-[14.5px] text-main">Biometric Sign-In</h2>
+                <p class="text-[12px] text-sub">Face ID, Touch ID, or Fingerprint</p>
+              </div>
+              <button type="button" id="enrollBiometricBtn" onclick="enrollBiometricsForCurrentUser()" class="px-3.5 py-2 rounded-xl bg-[#024982] text-white font-display font-bold text-[12px]">
+                Enable
+              </button>
+            </div>
+            <div class="p-5 flex items-center justify-between gap-3">
+              <div>
+                <h2 class="font-display font-bold text-[14.5px] text-main">Install High Perf App</h2>
+                <p class="text-[12px] text-sub">Add to home screen with logo</p>
+              </div>
+              <button type="button" onclick="triggerPwaInstall()" class="px-3.5 py-2 rounded-xl surface-subtle text-[12px] font-bold text-brand-navy">
+                Install
+              </button>
+            </div>
+            <div class="p-5 flex items-center justify-between gap-3">
+              <div>
+                <h2 class="font-display font-bold text-[14.5px] text-main">Appearance</h2>
+                <p class="text-[12px] text-sub">Switch Light or Dark theme</p>
+              </div>
+              <div class="inline-flex rounded-xl surface-subtle p-1 text-[12px] font-semibold">
+                <button type="button" id="themeBtnLight" onclick="applyTheme('light')" class="px-3 py-1 rounded-lg bg-[#024982] text-white">Light</button>
+                <button type="button" id="themeBtnDark" onclick="applyTheme('dark')" class="px-3 py-1 rounded-lg text-sub">Dark</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile & PIN Update -->
+          <form onsubmit="handleUpdateCredentials(event)" class="premium-card p-6 space-y-4">
+            <h2 class="font-display font-bold text-[15.5px] text-main">Profile &amp; PIN</h2>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11.5px] font-medium text-sub mb-1.5">Name</label>
+                <input id="profNameInput" type="text" required class="w-full px-3.5 py-3 modern-input text-[13.5px]" />
+              </div>
+              <div>
+                <label class="block text-[11.5px] font-medium text-sub mb-1.5">WhatsApp</label>
+                <input id="profPhoneInput" type="tel" placeholder="2547..." class="w-full px-3.5 py-3 modern-input text-[13.5px]" />
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-[11.5px] font-medium text-sub">New 4–6 Character PIN</label>
+                <button type="button" id="profPinEye" onclick="togglePinVisibility('profPinInput', 'profPinEye')" class="text-[11.5px] font-semibold text-brand-navy">Show</button>
+              </div>
+              <input
+                id="profPinInput"
+                type="password"
+                minlength="4"
+                maxlength="6"
+                pattern="[A-Za-z0-9]{4,6}"
+                oninput="this.value = this.value.replace(/[^A-Za-z0-9]/g, '').slice(0, 6)"
+                placeholder="Leave blank to keep current PIN"
+                class="w-full px-4 py-3 modern-input text-[14px] font-bold uppercase tracking-widest placeholder:tracking-normal placeholder:font-normal placeholder:normal-case"
+              />
+            </div>
+            <button type="submit" class="w-full h-[48px] rounded-2xl bg-[#024982] text-white font-display font-bold text-[14px]">
+              Save Changes
+            </button>
+          </form>
+
+          <!-- Database Connection Link inside Profile -->
+          <div class="text-center pb-2">
+            <button type="button" onclick="openApiConfigModal()" class="text-[12px] font-medium text-mute hover:text-main">
+              Database Connection Settings
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <!-- SPACIOUS FLOATING 5-TAB BAR -->
+      <nav aria-label="Bottom Navigation" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-32px)] max-w-[428px] glass-nav rounded-[26px] p-1.5">
+        <div class="grid grid-cols-5 gap-1">
+          <button type="button" id="navBtn-home" onclick="switchTab('home')" class="flex flex-col items-center justify-center py-2 rounded-2xl transition">
+            <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6h-5v6H4a1 1 0 01-1-1v-9.5z" /></svg>
+            <span class="text-[10.5px] font-semibold mt-1">Home</span>
+          </button>
+          <button type="button" id="navBtn-new" onclick="switchTab('new')" class="flex flex-col items-center justify-center py-2 rounded-2xl transition">
+            <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 8.5v7M8.5 12h7" /></svg>
+            <span id="navNewLabel" class="text-[10.5px] font-semibold mt-1">New</span>
+          </button>
+          <button type="button" id="navBtn-chat" onclick="switchTab('chat')" class="relative flex flex-col items-center justify-center py-2 rounded-2xl transition">
+            <div class="relative">
+              <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a2 2 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" /></svg>
+              <span id="navChatBadge" class="hidden absolute -top-1 -right-2 w-2 h-2 rounded-full bg-[#E11D38]"></span>
+            </div>
+            <span class="text-[10.5px] font-semibold mt-1">Chat</span>
+          </button>
+          <button type="button" id="navBtn-reports" onclick="switchTab('reports')" class="flex flex-col items-center justify-center py-2 rounded-2xl transition">
+            <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19.5h16M7 16v-5m5 5V7m5 9v-8" /></svg>
+            <span class="text-[10.5px] font-semibold mt-1">Reports</span>
+          </button>
+          <button type="button" id="navBtn-profile" onclick="switchTab('profile')" class="flex flex-col items-center justify-center py-2 rounded-2xl transition">
+            <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8" /><path stroke-linecap="round" stroke-linejoin="round" d="M5.5 20a6.5 6.5 0 0113 0" /></svg>
+            <span class="text-[10.5px] font-semibold mt-1">Profile</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <!-- MODALS -->
+  <!-- Notify Coach Modal -->
+  <div id="notifyCoachModal" onclick="closeNotifyCoachModal()" class="hidden fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div onclick="event.stopPropagation()" class="sheet-animate w-full max-w-[430px] rounded-t-[30px] sm:rounded-[30px] surface-solid p-6 shadow-2xl border border-hairline space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-[18px] text-main">Notify Coach</h3>
+        <button type="button" onclick="closeNotifyCoachModal()" class="w-8 h-8 rounded-full surface-subtle text-sub flex items-center justify-center">✕</button>
+      </div>
+      <form onsubmit="submitCoachNotification(event)" class="space-y-3.5">
+        <select id="notifTargetSelect" class="w-full px-4 py-3 modern-input text-[13.5px] font-medium"></select>
+        <input id="notifTitleInput" type="text" required placeholder="Subject (e.g. Schedule Update)" class="w-full px-4 py-3 modern-input text-[13.5px]" />
+        <textarea id="notifMessageInput" rows="3" required placeholder="Message..." class="w-full px-4 py-3 modern-input text-[13.5px] resize-none"></textarea>
+        <div class="space-y-2 pt-1">
+          <label class="flex items-center gap-2.5 text-[12.5px] text-sub cursor-pointer">
+            <input id="notifEmailCopyCheck" type="checkbox" checked class="rounded" />
+            <span>Send Email copy</span>
+          </label>
+          <label class="flex items-center gap-2.5 text-[12.5px] text-emerald-600 font-medium cursor-pointer">
+            <input id="notifWhatsappCheck" type="checkbox" checked class="rounded" />
+            <span>Open WhatsApp if single coach selected</span>
+          </label>
+        </div>
+        <button type="submit" id="notifSendSubmitBtn" class="w-full h-[48px] rounded-2xl bg-[#024982] text-white font-display font-bold text-[14px]">
+          Send Notification
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lesson Detail Modal -->
+  <div id="lessonDetailModal" onclick="closeLessonDetail()" class="hidden fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div onclick="event.stopPropagation()" class="sheet-animate w-full max-w-[430px] rounded-t-[30px] sm:rounded-[30px] surface-solid p-6 shadow-2xl border border-hairline">
+      <div id="lessonDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- PIN Setup & Reset Modal -->
+  <div id="resetPasswordModal" onclick="closeResetModal()" class="hidden fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div onclick="event.stopPropagation()" class="sheet-animate w-full max-w-[420px] rounded-t-[30px] sm:rounded-[30px] surface-solid p-6 shadow-2xl border border-hairline space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-[18px] text-main">Set Up or Reset PIN</h3>
+        <button type="button" onclick="closeResetModal()" class="w-8 h-8 rounded-full surface-subtle text-sub flex items-center justify-center">✕</button>
+      </div>
+
+      <form id="resetStep1Form" onsubmit="submitResetRequest(event)" class="space-y-3.5">
+        <p class="text-[13px] text-sub">Enter your registered name or email to receive a 6-digit verification code.</p>
+        <input id="resetIdentifierInput" type="text" required placeholder="Name or email" class="w-full px-4 py-3 modern-input text-[14px]" />
+        <button type="submit" class="w-full h-[48px] rounded-2xl bg-[#024982] text-white font-display font-bold text-[14px]">
+          Send Verification Code
+        </button>
+      </form>
+
+      <form id="resetStep2Form" onsubmit="submitResetCompletion(event)" class="hidden space-y-3.5">
+        <input type="hidden" id="resetResolvedEmail" />
+        <p id="resetCodeSentNotice" class="text-[12.5px] text-emerald-600 font-medium"></p>
+        <input id="resetCodeInput" type="text" required maxlength="6" placeholder="6-digit code" class="w-full px-4 py-3 modern-input text-[16px] font-bold tracking-[0.3em] text-center" />
+        <input
+          id="resetNewPinInput"
+          type="password"
+          required
+          minlength="4"
+          maxlength="6"
+          pattern="[A-Za-z0-9]{4,6}"
+          oninput="this.value = this.value.replace(/[^A-Za-z0-9]/g, '').slice(0, 6)"
+          placeholder="New 4–6 character PIN"
+          class="w-full px-4 py-3 modern-input text-[14.5px] font-bold uppercase tracking-widest placeholder:tracking-normal placeholder:font-normal placeholder:normal-case"
+        />
+        <button type="submit" class="w-full h-[48px] rounded-2xl bg-[#E11D38] text-white font-display font-bold text-[14px]">
+          Save PIN &amp; Sign In
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Hidden Admin DB Link Modal (Triple-tap login logo or open from Profile) -->
+  <div id="apiConfigModal" onclick="closeApiConfigModal()" class="hidden fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div onclick="event.stopPropagation()" class="sheet-animate w-full max-w-[420px] rounded-t-[30px] sm:rounded-[30px] surface-solid p-6 shadow-2xl border border-hairline space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-[17px] text-main">Google Sheets Web App URL</h3>
+        <button type="button" onclick="closeApiConfigModal()" class="w-8 h-8 rounded-full surface-subtle text-sub flex items-center justify-center">✕</button>
+      </div>
+      <input id="gasUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-4 py-3 modern-input text-[12.5px] font-mono" />
+      <div class="flex gap-2.5">
+        <button type="button" onclick="saveApiConfigUrl()" class="flex-1 h-[46px] rounded-2xl bg-[#024982] text-white font-display font-bold text-[13.5px]">Save URL</button>
+        <button type="button" onclick="clearApiConfigUrl()" class="px-4 h-[46px] rounded-2xl surface-subtle text-[12.5px] font-semibold text-sub">Sandbox</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- iOS Install Guide -->
+  <div id="iosInstallModal" onclick="this.classList.add('hidden')" class="hidden fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="sheet-animate w-full max-w-[380px] rounded-[28px] surface-solid p-6 shadow-2xl border border-hairline space-y-3.5 text-center">
+      <img src="https://misse-a.github.io/kesflow/kesflow-logo.svg" alt="High Perf" class="w-14 h-14 mx-auto rounded-2xl surface-subtle p-2.5 border border-hairline" />
+      <h3 class="font-display font-bold text-[18px] text-main">Install High Perf</h3>
+      <p class="text-[13px] text-sub leading-relaxed">Tap <strong>Share</strong> in your browser, then choose <strong>Add to Home Screen</strong>.</p>
+      <button type="button" onclick="document.getElementById('iosInstallModal').classList.add('hidden')" class="w-full py-3 rounded-2xl bg-[#024982] text-white font-display font-bold text-[13.5px]">Got It</button>
+    </div>
+  </div>
+
+  <div id="toastStack" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-40px)] max-w-[390px] pointer-events-none flex flex-col gap-2"></div>
+
+  <script>
+    // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL HERE:
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbyUv9GutmI_aJMgkngm4x5Hy8sPbwRav_vBiWCJ1puzBoYKHE_fwU1xBuvrEDhZINyhbg/exec';
+
+    const LOGO_SVG_URL = 'https://misse-a.github.io/kesflow/kesflow-logo.svg';
+    const TODAY_ISO = new Date().toISOString().slice(0, 10);
+    const PIN_REGEX = /^[A-Za-z0-9]{4,6}$/;
+    let deferredInstallPrompt = null;
+    let chatPollTimer = null;
+    let logoTapCount = 0;
+    let logoTapTimer = null;
+    let cachedLogoPngDataUrl = null;
+
+    const appState = {
+      apiUrl: localStorage.getItem('hp_gas_url') || DEFAULT_GAS_URL,
+      theme: localStorage.getItem('hp_theme') || 'light',
+      isLoading: false,
+      currentUser: null,
+      activeTab: 'home',
+      homeChartMode: 'activity',
+      homeLogExpanded: false,
+      formSport: 'TENNIS',
+      formDuration: 60,
+      reportPreset: 'all',
+      reportSport: 'ALL',
+      lastSeenChatCount: 0,
+
+      sandboxUsers: [
+        { id: 'U1', name: 'Main Admin', email: 'admin@highperf.com', phone: '254700000001', role: 'ADMIN', pin: '1234', status: 'ACTIVE', resetCode: '' },
+        { id: 'U2', name: 'Hillary', email: 'hillary@highperf.com', phone: '254712345678', role: 'COACH', pin: '2026', status: 'ACTIVE', resetCode: '' },
+        { id: 'U3', name: 'Sofia Chen', email: 'sofia@highperf.com', phone: '254722998877', role: 'COACH', pin: 'HP2026', status: 'ACTIVE', resetCode: '' }
+      ],
+      coaches: [],
+      lessons: [],
+      chat: [],
+      notifications: []
+    };
+
+    function shiftIsoDate(offset) {
+      const d = new Date();
+      d.setDate(d.getDate() + offset);
+      return d.toISOString().slice(0, 10);
+    }
+
+    const SANDBOX_LESSONS = [
+      { id: 'LES-201', sport: 'TENNIS', clientName: 'Sofia Castellanos', playerContact: '+254 712 440 190', coach: 'Hillary', coachEmail: 'hillary@highperf.com', location: 'Center Court 1', date: TODAY_ISO, time: '17:00', duration: 60, sessionType: '1-on-1 Private', instructions: 'High-ball forehand depth & second-serve return positioning.' },
+      { id: 'LES-202', sport: 'PADEL', clientName: 'Karanja & Mendez', playerContact: 'Club Pair', coach: 'Hillary', coachEmail: 'hillary@highperf.com', location: 'Padel Glass Arena A', date: TODAY_ISO, time: '18:30', duration: 90, sessionType: 'Semi-Private', instructions: 'Bandeja depth control to corner glass and net recovery.' },
+      { id: 'LES-203', sport: 'PADEL', clientName: 'Elena & Marco Rossi', playerContact: '+254 734 112 900', coach: 'Sofia Chen', coachEmail: 'sofia@highperf.com', location: 'Muthaiga Padel Panorama 1', date: TODAY_ISO, time: '19:00', duration: 90, sessionType: 'Semi-Private', instructions: 'Vibora slice off side glass & defensive footwork.' },
+      { id: 'LES-109', sport: 'TENNIS', clientName: 'Liam Vance', playerContact: '+254 722 819 304', coach: 'Hillary', coachEmail: 'hillary@highperf.com', location: 'Karen Country Club — Court 2', date: shiftIsoDate(-1), time: '10:00', duration: 60, sessionType: '1-on-1 Private', instructions: 'Open-stance recovery speed & cross-court patterns.' }
+    ];
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+
+    function cleanPhone(p) {
+      return String(p || '').replace(/[^0-9]/g, '');
+    }
+
+    function formatShortDate(iso) {
+      if (!iso) return '';
+      if (iso === TODAY_ISO) return 'Today';
+      if (iso === shiftIsoDate(1)) return 'Tomorrow';
+      const parts = String(iso).slice(0, 10).split('-').map(Number);
+      if (parts.length !== 3 || !parts[0]) return iso;
+      return new Date(parts[0], parts[1] - 1, parts[2]).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' });
+    }
+
+    function formatTime12(t24) {
+      if (!t24) return '';
+      const [hS, mS] = String(t24).split(':');
+      let h = parseInt(hS, 10);
+      if (isNaN(h)) return t24;
+      const suf = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+      return `${h}:${(mS || '00').slice(0, 2)} ${suf}`;
+    }
+
+    function showToast(title, detail = '') {
+      const stack = document.getElementById('toastStack');
+      const el = document.createElement('div');
+      el.className = 'tab-animate pointer-events-auto rounded-2xl bg-slate-900/95 text-white px-4 py-3.5 shadow-xl flex items-center gap-3';
+      el.innerHTML = `
+        <span class="w-6 h-6 rounded-full bg-[#E11D38] text-white flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
+        <div class="min-w-0 flex-1">
+          <p class="font-display font-bold text-[13px] leading-tight">${esc(title)}</p>
+          ${detail ? `<p class="text-[11.5px] text-slate-300 truncate mt-0.5">${esc(detail)}</p>` : ''}
+        </div>
+      `;
+      stack.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 220); }, 3000);
+    }
+
+    // Triple-tap logo on login screen to configure Google Sheet URL without cluttering UI
+    function handleLogoSecretTap() {
+      logoTapCount++;
+      clearTimeout(logoTapTimer);
+      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 900);
+      if (logoTapCount >= 3) {
+        logoTapCount = 0;
+        openApiConfigModal();
+      }
+    }
+
+    /* ==================== LOGO RASTERIZER (FOR PWA + PDF LETTERHEAD) ==================== */
+    async function prepareLogoAssets() {
+      try {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.src = LOGO_SVG_URL;
+        await new Promise((res, rej) => { img.onload = res; img.onerror = rej; });
+
+        // Transparent high-res PNG for Executive PDF Letterhead
+        const pdfCanvas = document.createElement('canvas');
+        pdfCanvas.width = 300;
+        pdfCanvas.height = 300;
+        const pCtx = pdfCanvas.getContext('2d');
+        pCtx.drawImage(img, 0, 0, 300, 300);
+        cachedLogoPngDataUrl = pdfCanvas.toDataURL('image/png');
+
+        // Rounded white app icons for PWA
+        const makePwaIcon = (size) => {
+          const c = document.createElement('canvas');
+          c.width = size; c.height = size;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath(); ctx.roundRect(0, 0, size, size, size * 0.22); ctx.fill();
+          const pad = size * 0.16;
+          ctx.drawImage(img, pad, pad, size - pad * 2, size - pad * 2);
+          return c.toDataURL('image/png');
+        };
+
+        const icon192 = makePwaIcon(192);
+        const icon512 = makePwaIcon(512);
+        document.getElementById('appleTouchIconLink').href = icon192;
+        const manifest = {
+          name: 'High Performance — Tennis & Padel',
+          short_name: 'High Perf',
+          start_url: location.href.split('#')[0],
+          display: 'standalone',
+          background_color: '#022646',
+          theme_color: '#024982',
+          icons: [
+            { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+            { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          ]
+        };
+        document.getElementById('pwaManifestLink').href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
+      } catch (e) {}
+
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+      if (isStandalone) return;
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (!sessionStorage.getItem('hp_pwa_dismissed')) {
+          document.getElementById('pwaInstallBanner').classList.remove('hidden');
+        }
+      });
+
+      if (!sessionStorage.getItem('hp_pwa_dismissed')) {
+        setTimeout(() => {
+          if (!isStandalone) document.getElementById('pwaInstallBanner').classList.remove('hidden');
+        }, 1200);
+      }
+    }
+
+    async function triggerPwaInstall() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice.outcome === 'accepted') document.getElementById('pwaInstallBanner').classList.add('hidden');
+        deferredInstallPrompt = null;
+      } else {
+        document.getElementById('iosInstallModal').classList.remove('hidden');
+      }
+    }
+
+    function dismissPwaBanner() {
+      sessionStorage.setItem('hp_pwa_dismissed', '1');
+      document.getElementById('pwaInstallBanner').classList.add('hidden');
+    }
+
+    /* ==================== WHATSAPP HELPERS ==================== */
+    function buildWhatsAppUrl(phone, text) {
+      const num = cleanPhone(phone);
+      const encoded = encodeURIComponent(text);
+      return num ? `https://wa.me/${num}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
+    }
+
+    function offerWhatsAppStrip(coachName, phone, messageText, subtitle) {
+      document.getElementById('waStripCoachName').textContent = coachName;
+      document.getElementById('waStripSub').textContent = subtitle || 'Send lesson brief on WhatsApp';
+      document.getElementById('waStripLink').href = buildWhatsAppUrl(phone, messageText);
+      document.getElementById('whatsappQuickStrip').classList.remove('hidden');
+    }
+
+    function hideWhatsappStrip() {
+      document.getElementById('whatsappQuickStrip').classList.add('hidden');
+    }
+
+    function findCoachPhone(coachEmail, coachName) {
+      const found = appState.coaches.find(c =>
+        (coachEmail && String(c.email).toLowerCase() === String(coachEmail).toLowerCase()) ||
+        (coachName && String(c.name).toLowerCase() === String(coachName).toLowerCase())
+      );
+      return found ? cleanPhone(found.phone) : '';
+    }
+
+    /* ==================== API & SANDBOX ==================== */
+    function isLiveSheetsConnected() {
+      return Boolean(appState.apiUrl && appState.apiUrl.startsWith('https://script.google.com/'));
+    }
+
+    async function apiCall(payload) {
+      if (!isLiveSheetsConnected()) return simulateSandboxApi(payload);
+      const res = await fetch(appState.apiUrl, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const text = await res.text();
+      try {
+        return JSON.parse(text);
+      } catch (err) {
+        throw new Error('Apps Script returned non-JSON. Ensure Web App access is set to "Anyone" and re-deployed.');
+      }
+    }
+
+    async function simulateSandboxApi(body) {
+      await new Promise(r => setTimeout(r, 320));
+      if (!localStorage.getItem('hp_sb_v4')) {
+        localStorage.setItem('hp_sb_users_v4', JSON.stringify(appState.sandboxUsers));
+        localStorage.setItem('hp_sb_lessons_v4', JSON.stringify(SANDBOX_LESSONS));
+        localStorage.setItem('hp_sb_notifs_v4', JSON.stringify([
+          { id: 'N1', targetEmail: 'ALL', targetName: 'All Coaches', title: 'High Perf Ready', meta: 'Schedule and analytics synced.', sender: 'Main Admin', unread: false }
+        ]));
+        localStorage.setItem('hp_sb_chat_v4', JSON.stringify([
+          { id: 'M1', senderName: 'Main Admin', senderEmail: 'admin@highperf.com', role: 'ADMIN', text: 'Welcome team! Broadcast chat is active.', createdAt: new Date().toISOString() }
+        ]));
+        localStorage.setItem('hp_sb_v4', '1');
+      }
+      const users = JSON.parse(localStorage.getItem('hp_sb_users_v4'));
+      let lessons = JSON.parse(localStorage.getItem('hp_sb_lessons_v4'));
+      let notifs = JSON.parse(localStorage.getItem('hp_sb_notifs_v4'));
+      let chat = JSON.parse(localStorage.getItem('hp_sb_chat_v4'));
+
+      if (body.action === 'login') {
+        const idf = String(body.identifier || '').trim().toLowerCase();
+        const pin = String(body.pin || '').trim();
+        const u = users.find(x => x.email.toLowerCase() === idf || x.name.toLowerCase() === idf);
+        if (!u) return { ok: false, error: 'Account not found.' };
+        if (u.status === 'PENDING_SETUP' || !u.pin) return { ok: false, needsSetup: true, email: u.email, error: 'Tap "Forgot PIN or First-Time Coach Setup" below.' };
+        if (u.pin.toUpperCase() !== pin.toUpperCase()) return { ok: false, error: 'Incorrect PIN.' };
+        return { ok: true, user: { id: u.id, name: u.name, email: u.email, phone: u.phone || '', role: u.role, status: u.status } };
+      }
+
+      if (body.action === 'requestReset') {
+        const idf = String(body.identifier || '').trim().toLowerCase();
+        const u = users.find(x => x.email.toLowerCase() === idf || x.name.toLowerCase() === idf);
+        if (!u) return { ok: false, error: 'Account not found.' };
+        u.resetCode = '246810';
+        localStorage.setItem('hp_sb_users_v4', JSON.stringify(users));
+        return { ok: true, email: u.email, message: 'Sandbox verification code: 246810' };
+      }
+
+      if (body.action === 'completeReset') {
+        const u = users.find(x => x.email.toLowerCase() === body.email.toLowerCase());
+        if (!u || u.resetCode !== body.code) return { ok: false, error: 'Invalid code.' };
+        u.pin = body.newPin.toUpperCase();
+        u.status = 'ACTIVE';
+        u.resetCode = '';
+        localStorage.setItem('hp_sb_users_v4', JSON.stringify(users));
+        return { ok: true, user: { id: u.id, name: u.name, email: u.email, phone: u.phone || '', role: u.role, status: u.status } };
+      }
+
+      if (body.action === 'getBootstrap') {
+        const caller = users.find(x => x.email.toLowerCase() === String(body.email || '').toLowerCase()) ||
+                       users.find(x => x.name.toLowerCase() === String(body.name || '').toLowerCase());
+        if (!caller) return { ok: false, error: 'Session user not found.' };
+        const isAdmin = caller.role === 'ADMIN';
+        const visLessons = isAdmin ? lessons : lessons.filter(l => l.coachEmail.toLowerCase() === caller.email.toLowerCase() || l.coach.toLowerCase() === caller.name.toLowerCase());
+        const visNotifs = notifs.filter(n => isAdmin || n.targetEmail === 'ALL' || n.targetEmail.toLowerCase() === caller.email.toLowerCase());
+        return { ok: true, lessons: visLessons, coaches: users, notifications: visNotifs, chat };
+      }
+
+      if (body.action === 'saveLesson') {
+        const caller = users.find(x => x.email.toLowerCase() === body.callerEmail.toLowerCase());
+        const isAdmin = caller && caller.role === 'ADMIN';
+        const l = body.lesson;
+        let cObj = caller;
+        if (isAdmin && l.coachEmail) cObj = users.find(x => x.email.toLowerCase() === l.coachEmail.toLowerCase()) || caller;
+        if (l.id) {
+          lessons = lessons.map(ex => ex.id === l.id ? { ...ex, ...l, coach: cObj.name, coachEmail: cObj.email } : ex);
+        } else {
+          l.id = 'LES-' + Math.floor(300 + Math.random() * 699);
+          lessons.unshift({ ...l, coach: cObj.name, coachEmail: cObj.email });
+        }
+        localStorage.setItem('hp_sb_lessons_v4', JSON.stringify(lessons));
+        return { ok: true, coachPhone: cObj.phone || '', lesson: l };
+      }
+
+      if (body.action === 'deleteLesson') {
+        lessons = lessons.filter(x => x.id !== body.lessonId);
+        localStorage.setItem('hp_sb_lessons_v4', JSON.stringify(lessons));
+        return { ok: true };
+      }
+
+      if (body.action === 'addCoach') {
+        if (users.some(x => x.email.toLowerCase() === body.email.toLowerCase())) return { ok: false, error: 'Email already registered.' };
+        const nc = { id: 'U' + Date.now(), name: body.name, email: body.email.toLowerCase(), phone: cleanPhone(body.phone), role: 'COACH', pin: '', status: 'PENDING_SETUP', resetCode: '' };
+        users.push(nc);
+        localStorage.setItem('hp_sb_users_v4', JSON.stringify(users));
+        return { ok: true, coach: nc };
+      }
+
+      if (body.action === 'sendNotification') {
+        notifs.unshift({ id: 'NTF-' + Date.now(), targetEmail: body.targetEmail, targetName: body.targetName, title: body.title, meta: body.message, sender: body.sender, unread: true });
+        localStorage.setItem('hp_sb_notifs_v4', JSON.stringify(notifs));
+        return { ok: true };
+      }
+
+      if (body.action === 'markNotifsRead') {
+        notifs.forEach(n => (n.unread = false));
+        localStorage.setItem('hp_sb_notifs_v4', JSON.stringify(notifs));
+        return { ok: true };
+      }
+
+      if (body.action === 'updateCredentials') {
+        const u = users.find(x => x.email.toLowerCase() === body.email.toLowerCase());
+        if (!u) return { ok: false, error: 'User not found' };
+        const old = u.name;
+        if (body.newName) {
+          u.name = body.newName;
+          lessons.forEach(l => { if (l.coach === old || l.coachEmail === u.email) l.coach = body.newName; });
+          localStorage.setItem('hp_sb_lessons_v4', JSON.stringify(lessons));
+        }
+        if (body.newPhone !== undefined) u.phone = cleanPhone(body.newPhone);
+        if (body.newPin) u.pin = body.newPin.toUpperCase();
+        localStorage.setItem('hp_sb_users_v4', JSON.stringify(users));
+        return { ok: true, user: { id: u.id, name: u.name, email: u.email, phone: u.phone, role: u.role } };
+      }
+
+      if (body.action === 'sendChat') {
+        chat.push({ id: 'MSG-' + Date.now(), senderName: body.senderName, senderEmail: body.senderEmail, role: body.role, text: body.text, createdAt: new Date().toISOString() });
+        localStorage.setItem('hp_sb_chat_v4', JSON.stringify(chat));
+        return { ok: true };
+      }
+      if (body.action === 'getChat') return { ok: true, chat };
+      return { ok: false, error: 'Unknown action' };
+    }
+
+    /* ==================== AUTH & BIOMETRICS ==================== */
+    function togglePinVisibility(inputId, btnId) {
+      const inp = document.getElementById(inputId);
+      const btn = document.getElementById(btnId);
+      const isPw = inp.type === 'password';
+      inp.type = isPw ? 'text' : 'password';
+      btn.textContent = isPw ? 'Hide' : 'Show';
+    }
+
+    async function submitPinLogin(e) {
+      e.preventDefault();
+      const identifier = document.getElementById('loginIdentifier').value.trim();
+      const pin = document.getElementById('loginPin').value.trim();
+
+      if (!PIN_REGEX.test(pin)) {
+        showToast('Invalid PIN', 'Enter 4 to 6 letters or numbers.');
+        return;
+      }
+
+      const btn = document.getElementById('loginSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Signing In...';
+
+      try {
+        const res = await apiCall({ action: 'login', identifier, pin });
+        if (!res.ok) {
+          showToast('Sign-In Notice', res.error);
+          if (res.needsSetup) {
+            document.getElementById('resetIdentifierInput').value = res.email || identifier;
+            openResetModal();
+          }
+          return;
+        }
+        completeSessionLogin(res.user);
+      } catch (err) {
+        showToast('Connection Error', err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Sign In';
+      }
+    }
+
+    function completeSessionLogin(user) {
+      appState.currentUser = user;
+      localStorage.setItem('hp_session_user', JSON.stringify(user));
+      document.getElementById('authGateScreen').classList.add('hidden');
+      document.getElementById('authenticatedApp').classList.remove('hidden');
+      configureRoleUI();
+      switchTab('home');
+      refreshFromDatabase(false);
+
+      if (chatPollTimer) clearInterval(chatPollTimer);
+      chatPollTimer = setInterval(() => pollBroadcastChat(false), 18000);
+    }
+
+    function signOutUser() {
+      appState.currentUser = null;
+      localStorage.removeItem('hp_session_user');
+      if (chatPollTimer) clearInterval(chatPollTimer);
+      document.getElementById('loginPin').value = '';
+      document.getElementById('authenticatedApp').classList.add('hidden');
+      document.getElementById('authGateScreen').classList.remove('hidden');
+    }
+
+    async function enrollBiometricsForCurrentUser() {
+      if (!window.PublicKeyCredential) {
+        showToast('HTTPS Required', 'Biometrics require HTTPS on a supported device.');
+        return;
+      }
+      try {
+        const u = appState.currentUser;
+        const cred = await navigator.credentials.create({
+          publicKey: {
+            challenge: crypto.getRandomValues(new Uint8Array(32)),
+            rp: { name: 'High Perf' },
+            user: { id: new TextEncoder().encode(u.email), name: u.email, displayName: u.name },
+            pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+            authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
+            timeout: 60000
+          }
+        });
+        const rawId = btoa(String.fromCharCode(...new Uint8Array(cred.rawId)));
+        localStorage.setItem('hp_biometric_cred', JSON.stringify({ credId: rawId, user: u }));
+        syncBiometricUI();
+        showToast('Biometrics Enabled');
+      } catch (e) {
+        showToast('Canceled', 'Screen lock must be enabled on this device.');
+      }
+    }
+
+    async function loginWithBiometrics() {
+      const saved = localStorage.getItem('hp_biometric_cred');
+      if (!saved) {
+        showToast('Set Up First', 'Sign in with your PIN once, then enable Biometrics in Profile.');
+        return;
+      }
+      try {
+        const parsed = JSON.parse(saved);
+        const idBytes = Uint8Array.from(atob(parsed.credId), c => c.charCodeAt(0));
+        await navigator.credentials.get({
+          publicKey: {
+            challenge: crypto.getRandomValues(new Uint8Array(32)),
+            allowCredentials: [{ id: idBytes, type: 'public-key' }],
+            userVerification: 'required'
+          }
+        });
+        completeSessionLogin(parsed.user);
+      } catch (e) {
+        showToast('Biometric Canceled', 'Enter your PIN to sign in.');
+      }
+    }
+
+    function syncBiometricUI() {
+      const saved = localStorage.getItem('hp_biometric_cred');
+      const btn = document.getElementById('enrollBiometricBtn');
+      if (!btn || !appState.currentUser) return;
+      btn.textContent = (saved && JSON.parse(saved).user.email === appState.currentUser.email) ? 'Enabled ✓' : 'Enable';
+    }
+
+    /* ==================== PIN RESET MODAL ==================== */
+    function openResetModal() {
+      document.getElementById('resetStep1Form').classList.remove('hidden');
+      document.getElementById('resetStep2Form').classList.add('hidden');
+      document.getElementById('resetPasswordModal').classList.remove('hidden');
+    }
+    function closeResetModal() { document.getElementById('resetPasswordModal').classList.add('hidden'); }
+
+    async function submitResetRequest(e) {
+      e.preventDefault();
+      const identifier = document.getElementById('resetIdentifierInput').value.trim();
+      const res = await apiCall({ action: 'requestReset', identifier });
+      if (!res.ok) { showToast('Not Found', res.error); return; }
+      document.getElementById('resetResolvedEmail').value = res.email;
+      document.getElementById('resetStep1Form').classList.add('hidden');
+      document.getElementById('resetStep2Form').classList.remove('hidden');
+      document.getElementById('resetCodeSentNotice').textContent = res.message;
+    }
+
+    async function submitResetCompletion(e) {
+      e.preventDefault();
+      const email = document.getElementById('resetResolvedEmail').value;
+      const code = document.getElementById('resetCodeInput').value.trim();
+      const newPin = document.getElementById('resetNewPinInput').value.trim();
+      if (!PIN_REGEX.test(newPin)) { showToast('Invalid PIN', 'Choose 4 to 6 letters or numbers.'); return; }
+      const res = await apiCall({ action: 'completeReset', email, code, newPin });
+      if (!res.ok) { showToast('Error', res.error); return; }
+      closeResetModal();
+      showToast('PIN Saved');
+      completeSessionLogin(res.user);
+    }
+
+    /* ==================== DATA FETCH & SKELETON FIX ==================== */
+    function showSkeletons() {
+      document.getElementById('upNextHeroWrapper').innerHTML = `
+        <div class="premium-card p-6 space-y-4">
+          <div class="flex justify-between"><div class="skeleton w-24 h-6"></div><div class="skeleton w-16 h-6"></div></div>
+          <div class="skeleton w-3/4 h-7"></div>
+          <div class="skeleton w-1/2 h-4"></div>
+        </div>
+      `;
+      document.getElementById('homeSummaryGraphStage').innerHTML = `<div class="skeleton w-full h-28"></div>`;
+      document.getElementById('homeLessonLogList').innerHTML = Array(3).fill('<div class="py-4 flex justify-between"><div class="skeleton w-44 h-10"></div><div class="skeleton w-16 h-10"></div></div>').join('');
+    }
+
+    async function refreshFromDatabase(manual = false) {
+      if (!appState.currentUser) return;
+      appState.isLoading = true;
+      const spin = document.getElementById('syncSpinIcon');
+      if (spin) spin.classList.add('animate-spin');
+      showSkeletons();
+
+      try {
+        const res = await apiCall({
+          action: 'getBootstrap',
+          email: appState.currentUser.email,
+          name: appState.currentUser.name
+        });
+
+        // CRITICAL FIX: Turn off isLoading BEFORE calling render functions!
+        appState.isLoading = false;
+
+        if (!res.ok) {
+          showToast('Database Notice', res.error || 'Could not load records');
+          renderHomeTab();
+          renderReportsTab();
+          return;
+        }
+
+        appState.lessons = Array.isArray(res.lessons) ? res.lessons : [];
+        appState.coaches = Array.isArray(res.coaches) ? res.coaches : [];
+        appState.notifications = Array.isArray(res.notifications) ? res.notifications : [];
+        appState.chat = Array.isArray(res.chat) ? res.chat : [];
+        appState.lastSeenChatCount = appState.chat.length;
+
+        populateSelectDropdowns();
+        renderNotifications();
+        renderHomeTab();
+        renderReportsTab();
+        renderBroadcastChat();
+        renderAdminRoster();
+
+        if (manual) showToast('Synced', `${appState.lessons.length} lessons loaded.`);
+      } catch (err) {
+        appState.isLoading = false;
+        renderHomeTab();
+        renderReportsTab();
+        showToast('Sync Failed', err.message);
+      } finally {
+        appState.isLoading = false;
+        if (spin) spin.classList.remove('animate-spin');
+      }
+    }
+
+    function isAdminUser() {
+      return appState.currentUser && String(appState.currentUser.role).toUpperCase() === 'ADMIN';
+    }
+
+    function getVisibleLessons() {
+      if (!appState.currentUser) return [];
+      if (isAdminUser()) return appState.lessons;
+      const em = String(appState.currentUser.email || '').toLowerCase();
+      const nm = String(appState.currentUser.name || '').toLowerCase();
+      return appState.lessons.filter(l =>
+        String(l.coachEmail || '').toLowerCase() === em ||
+        String(l.coach || '').toLowerCase() === nm
+      );
+    }
+
+    function configureRoleUI() {
+      const admin = isAdminUser();
+      const u = appState.currentUser;
+      document.getElementById('greetingUsername').textContent = u.name;
+      document.getElementById('roleHeaderChip').textContent = admin ? 'ADMIN' : 'COACH';
+      document.getElementById('homePulseTitle').textContent = admin ? 'Academy Pulse' : 'Coaching Pulse';
+      document.getElementById('navNewLabel').textContent = admin ? 'Assign' : 'New';
+
+      document.getElementById('adminAssignCoachWrap').classList.toggle('hidden', !admin);
+      document.getElementById('adminExtraFieldsWrap').classList.toggle('hidden', !admin);
+      document.getElementById('popoverSendAlertBtn').classList.toggle('hidden', !admin);
+      document.getElementById('adminNotifyCoachCard').classList.toggle('hidden', !admin);
+      document.getElementById('adminAddCoachCard').classList.toggle('hidden', !admin);
+      document.getElementById('adminAdvancedFiltersBox').classList.toggle('hidden', !admin);
+      document.getElementById('adminCoachLeaderboardCard').classList.toggle('hidden', !admin);
+      document.getElementById('reportsScopeEyebrow').textContent = admin ? 'All Coaches' : `${u.name}'s Report`;
+
+      document.getElementById('profileDisplayName').textContent = u.name;
+      document.getElementById('profileEmailLabel').textContent = u.email;
+      document.getElementById('profileRoleBadgeSmall').textContent = admin ? 'ADMIN' : 'COACH';
+      document.getElementById('profNameInput').value = u.name;
+      document.getElementById('profPhoneInput').value = u.phone || '';
+      document.getElementById('profileAvatarInitials').textContent = u.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'HP';
+      resetLessonFormMode();
+      syncBiometricUI();
+    }
+
+    function populateSelectDropdowns() {
+      const list = appState.coaches.length ? appState.coaches : [appState.currentUser];
+      document.getElementById('nlAssignedCoach').innerHTML = list
+        .map(c => `<option value="${esc(c.email)}" data-name="${esc(c.name)}" data-phone="${esc(c.phone || '')}">${esc(c.name)}</option>`)
+        .join('');
+
+      document.getElementById('adminFilterCoach').innerHTML =
+        `<option value="ALL">All Coaches</option>` + list.map(c => `<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('');
+
+      const players = Array.from(new Set(getVisibleLessons().map(l => l.clientName).filter(Boolean))).sort();
+      document.getElementById('adminFilterPlayer').innerHTML =
+        `<option value="ALL">All Players</option>` + players.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
+    }
+
+    /* ==================== HOME TAB ==================== */
+    function animateValue(id, val, dec = 0, suf = '') {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const t0 = performance.now();
+      function step(now) {
+        const p = Math.min(1, (now - t0) / 420);
+        const cur = val * (1 - Math.pow(1 - p, 3));
+        el.textContent = (dec > 0 ? cur.toFixed(dec) : Math.round(cur)) + suf;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    function renderHomeTab() {
+      const roleLessons = getVisibleLessons();
+      const upcoming = roleLessons
+        .filter(l => !l.date || l.date >= TODAY_ISO)
+        .sort((a, b) => `${a.date}T${a.time}`.localeCompare(`${b.date}T${b.time}`));
+
+      const headlineEl = document.getElementById('homeHeadline');
+      const heroWrap = document.getElementById('upNextHeroWrapper');
+
+      if (upcoming.length === 0) {
+        headlineEl.textContent = roleLessons.length > 0 ? 'All scheduled sessions completed' : 'No sessions scheduled yet';
+        heroWrap.innerHTML = `
+          <div class="premium-card p-7 text-center">
+            <p class="font-display font-bold text-[15px] text-main">No upcoming lessons</p>
+            <p class="text-[13px] text-sub mt-1">Use the ${isAdminUser() ? 'Assign' : 'New'} tab below to add a session.</p>
+          </div>
+        `;
+      } else {
+        headlineEl.textContent = upcoming.length === 1 ? '1 upcoming session' : `${upcoming.length} upcoming sessions`;
+        const u = upcoming[0];
+        heroWrap.innerHTML = `
+          <div onclick="openLessonDetail('${esc(u.id)}')" role="button" tabindex="0" class="hero-upnext-card p-6 text-white cursor-pointer active:scale-[0.99] transition">
+            <div class="flex items-center justify-between gap-2 relative z-10">
+              <span class="text-[10.5px] font-extrabold tracking-[0.16em] uppercase text-sky-200">UP NEXT</span>
+              <div class="flex items-center gap-2">
+                ${isAdminUser() ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/12">${esc(u.coach)}</span>` : ''}
+                <span class="px-3 py-1 rounded-full text-[10.5px] font-bold uppercase ${u.sport === 'PADEL' ? 'bg-[#E11D38]' : 'bg-white/16'}">${esc(u.sport)}</span>
+              </div>
+            </div>
+
+            <div class="mt-5 relative z-10">
+              <h2 class="font-display font-extrabold text-[23px] tracking-[-0.02em] leading-snug">${esc(u.clientName)}</h2>
+              <p class="text-[13px] text-sky-100/85 mt-1">${esc(u.location)} &bull; ${u.duration} mins</p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-white/12 flex items-center justify-between text-[13px] relative z-10 tabular-nums">
+              <span class="font-medium text-sky-100">${formatShortDate(u.date)}</span>
+              <span class="font-display font-bold text-[15px]">${formatTime12(u.time)}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      renderHomeSummaryGraph();
+
+      const sorted = [...roleLessons].sort((a, b) => `${b.date}T${b.time}`.localeCompare(`${a.date}T${a.time}`));
+      const vis = appState.homeLogExpanded ? sorted : sorted.slice(0, 5);
+      const btn = document.getElementById('viewAllLogBtn');
+      btn.classList.toggle('hidden', sorted.length <= 5);
+      btn.textContent = appState.homeLogExpanded ? 'Show Less' : `View All (${sorted.length})`;
+
+      document.getElementById('homeLessonLogList').innerHTML = vis.length === 0
+        ? `<p class="py-8 text-center text-[13px] text-mute">No lessons in database yet.</p>`
+        : vis.map(item => {
+            const isPadel = item.sport === 'PADEL';
+            return `
+              <div onclick="openLessonDetail('${esc(item.id)}')" role="button" tabindex="0" class="py-4 first:pt-1 last:pb-1 flex items-center justify-between gap-3.5 cursor-pointer group">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <div class="w-10 h-10 rounded-2xl shrink-0 flex items-center justify-center font-display font-bold text-[10px]"
+                       style="background:${isPadel ? 'var(--brand-crimson-tint)' : 'var(--brand-navy-tint)'};color:${isPadel ? 'var(--brand-crimson)' : 'var(--brand-navy-text)'};">
+                    ${isPadel ? 'PAD' : 'TEN'}
+                  </div>
+                  <div class="min-w-0">
+                    <p class="font-display font-bold text-[14.5px] text-main truncate group-hover:text-brand-navy">${esc(item.clientName)}</p>
+                    <p class="text-[12.5px] text-sub truncate mt-0.5">${esc(item.location)}${isAdminUser() ? ` &bull; ${esc(item.coach)}` : ''}</p>
+                  </div>
+                </div>
+                <div class="text-right shrink-0 tabular-nums">
+                  <p class="font-semibold text-[13px] text-main">${formatTime12(item.time)}</p>
+                  <p class="text-[11.5px] text-mute mt-0.5">${formatShortDate(item.date)}</p>
+                </div>
+              </div>
+            `;
+          }).join('');
+    }
+
+    function setHomeChartMode(m) {
+      appState.homeChartMode = m;
+      document.getElementById('homeChartMode_activity').className = m === 'activity' ? 'px-3 py-1 rounded-lg bg-[#024982] text-white transition' : 'px-3 py-1 rounded-lg text-sub transition';
+      document.getElementById('homeChartMode_split').className = m === 'split' ? 'px-3 py-1 rounded-lg bg-[#024982] text-white transition' : 'px-3 py-1 rounded-lg text-sub transition';
+      renderHomeSummaryGraph();
+    }
+
+    function renderHomeSummaryGraph() {
+      const roleLessons = getVisibleLessons();
+      const total = roleLessons.length;
+      const hrs = roleLessons.reduce((s, l) => s + Number(l.duration || 60), 0) / 60;
+      const upCnt = roleLessons.filter(l => l.date >= TODAY_ISO).length;
+
+      animateValue('homeSumSessions', total, 0);
+      animateValue('homeSumHours', hrs, 1, 'h');
+      animateValue('homeSumUpcoming', upCnt, 0);
+
+      const stage = document.getElementById('homeSummaryGraphStage');
+      if (appState.homeChartMode === 'split') {
+        const t = roleLessons.filter(l => l.sport === 'TENNIS').length;
+        const p = total - t;
+        const tPct = total ? Math.round((t / total) * 100) : 50;
+        const pPct = total ? 100 - tPct : 50;
+        stage.innerHTML = `
+          <div class="space-y-3 py-2">
+            <div class="h-3.5 w-full rounded-full overflow-hidden flex gap-1">
+              <div style="width:${Math.max(tPct, 8)}%;transition:width .6s ease" class="h-full rounded-full bg-[#024982]"></div>
+              <div style="width:${Math.max(pPct, 8)}%;transition:width .6s ease" class="h-full rounded-full bg-[#E11D38]"></div>
+            </div>
+            <div class="flex justify-between text-[12.5px] font-semibold">
+              <span class="text-brand-navy">Tennis: ${t} (${tPct}%)</span>
+              <span class="text-[#E11D38]">Padel: ${p} (${pPct}%)</span>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const days = [-4, -3, -2, -1, 0, 1, 2].map(off => {
+        const iso = shiftIsoDate(off);
+        const dt = new Date(); dt.setDate(dt.getDate() + off);
+        const items = roleLessons.filter(l => l.date === iso);
+        return { date: iso, label: off === 0 ? 'Today' : dt.toLocaleDateString('en-US', { weekday: 'short' }), isToday: off === 0, count: items.length, hours: items.reduce((s, l) => s + Number(l.duration || 60), 0) / 60 };
+      });
+      window.__homePts = days;
+      const maxH = Math.max(2, ...days.map(d => d.hours));
+      const W = 340, H = 100, padX = 22, stepX = (W - padX * 2) / 6;
+      const pts = days.map((d, i) => ({ x: Math.round(padX + i * stepX), y: Math.round(H - 16 - (d.hours / maxH) * (H - 32)), ...d }));
+      let pathD = `M ${pts[0].x} ${pts[0].y}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const cpx = (pts[i].x + pts[i + 1].x) / 2;
+        pathD += ` C ${cpx} ${pts[i].y}, ${cpx} ${pts[i + 1].y}, ${pts[i + 1].x} ${pts[i + 1].y}`;
+      }
+      const strokeCol = appState.theme === 'dark' ? '#38BDF8' : '#024982';
+      stage.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H + 18}" class="w-full h-auto overflow-visible">
+          <line x1="${padX}" y1="${H - 14}" x2="${W - padX}" y2="${H - 14}" stroke="var(--chart-grid)" />
+          <path d="${pathD}" fill="none" stroke="${strokeCol}" stroke-width="2.6" stroke-linecap="round" class="spline-animate" />
+          ${pts.map((p, idx) => `
+            <g class="cursor-pointer" onclick="inspectHomePoint(${idx})">
+              <rect x="${p.x - 18}" y="4" width="36" height="${H + 10}" fill="transparent" />
+              <circle cx="${p.x}" cy="${p.y}" r="${p.isToday ? '5' : '4'}" fill="${p.isToday ? '#E11D38' : strokeCol}" stroke="#FFF" stroke-width="2" />
+              <text x="${p.x}" y="${H + 8}" text-anchor="middle" fill="${p.isToday ? '#E11D38' : 'var(--text-muted)'}" font-size="10" font-weight="600">${p.label}</text>
+            </g>
+          `).join('')}
+        </svg>
+      `;
+    }
+
+    function inspectHomePoint(i) {
+      const d = (window.__homePts || [])[i];
+      if (!d) return;
+      document.getElementById('homeGraphTooltip').innerHTML = `<span class="font-medium text-main">${d.label} (${d.date})</span><span class="font-semibold text-brand-navy">${d.hours.toFixed(1)}h &bull; ${d.count} sessions</span>`;
+    }
+
+    function toggleHomeLogExpand() {
+      appState.homeLogExpanded = !appState.homeLogExpanded;
+      renderHomeTab();
+    }
+
+    /* ==================== LESSON DETAIL & CRUD ==================== */
+    function openLessonDetail(id) {
+      const item = getVisibleLessons().find(l => l.id === id);
+      if (!item) return;
+      const coachPhone = findCoachPhone(item.coachEmail, item.coach);
+      const waText = `*High Performance Lesson*\nHi ${item.coach}, ${item.sport} session with *${item.clientName}*\nDate: ${formatShortDate(item.date)} at ${formatTime12(item.time)} (${item.duration}m)\nCourt: ${item.location}${item.instructions ? '\nNotes: ' + item.instructions : ''}`;
+      const waHref = buildWhatsAppUrl(coachPhone, waText);
+
+      document.getElementById('lessonDetailBody').innerHTML = `
+        <div class="flex items-center justify-between mb-4">
+          <span class="px-3 py-1 rounded-full text-[10.5px] font-bold uppercase text-white ${item.sport === 'PADEL' ? 'bg-[#E11D38]' : 'bg-[#024982]'}">${esc(item.sport)}</span>
+          <button type="button" onclick="closeLessonDetail()" class="w-8 h-8 rounded-full surface-subtle text-sub flex items-center justify-center">✕</button>
+        </div>
+        <h3 class="font-display font-extrabold text-[22px] text-main">${esc(item.clientName)}</h3>
+        <p class="text-[13px] font-medium text-brand-navy mt-1">Coach ${esc(item.coach)} ${item.sessionType ? `&bull; ${esc(item.sessionType)}` : ''}</p>
+        <div class="grid grid-cols-2 gap-3 my-5 p-4 rounded-2xl surface-subtle tabular-nums">
+          <div><p class="text-[11px] text-sub">Date &amp; Time</p><p class="text-[13.5px] font-bold text-main mt-0.5">${formatShortDate(item.date)} &bull; ${formatTime12(item.time)}</p></div>
+          <div><p class="text-[11px] text-sub">Court</p><p class="text-[13.5px] font-bold text-main mt-0.5 truncate">${esc(item.location)} (${item.duration}m)</p></div>
+        </div>
+        ${item.instructions ? `<div class="p-4 rounded-2xl surface-subtle mb-5"><p class="text-[11px] font-semibold text-sub">Coaching Brief</p><p class="text-[13.5px] text-main mt-1">${esc(item.instructions)}</p></div>` : ''}
+
+        ${isAdminUser() ? `
+          <div class="space-y-2.5 pt-2">
+            <a href="${waHref}" target="_blank" rel="noopener" class="w-full py-3 rounded-2xl bg-emerald-600 text-white font-display font-bold text-[13px] flex items-center justify-center">
+              WhatsApp Lesson to ${esc(item.coach)}
+            </a>
+            <div class="flex gap-2.5">
+              <button type="button" onclick="startAdminEditLesson('${esc(item.id)}')" class="flex-1 py-3 rounded-2xl bg-[#024982] text-white font-display font-bold text-[13px]">Edit Lesson</button>
+              <button type="button" onclick="handleAdminDeleteLesson('${esc(item.id)}')" class="px-5 py-3 rounded-2xl surface-subtle text-[#E11D38] font-display font-bold text-[13px]">Delete</button>
+            </div>
+          </div>
+        ` : ''}
+      `;
+      document.getElementById('lessonDetailModal').classList.remove('hidden');
+    }
+
+    function closeLessonDetail() { document.getElementById('lessonDetailModal').classList.add('hidden'); }
+
+    function startAdminEditLesson(id) {
+      const item = appState.lessons.find(l => l.id === id);
+      if (!item) return;
+      closeLessonDetail();
+      switchTab('new');
+      document.getElementById('editingLessonId').value = item.id;
+      document.getElementById('newTabTitle').textContent = 'Edit Lesson';
+      document.getElementById('newLessonSubmitText').textContent = 'Update Lesson';
+      document.getElementById('cancelEditLessonBtn').classList.remove('hidden');
+      selectFormSport(item.sport);
+      document.getElementById('nlClient').value = item.clientName;
+      document.getElementById('nlPlayerContact').value = item.playerContact || '';
+      document.getElementById('nlLocation').value = item.location;
+      document.getElementById('nlDate').value = item.date;
+      document.getElementById('nlTime').value = item.time;
+      selectDurationChip(Number(item.duration || 60));
+      const sel = document.getElementById('nlAssignedCoach');
+      const opt = Array.from(sel.options).find(o => o.value.toLowerCase() === String(item.coachEmail || '').toLowerCase());
+      if (opt) sel.value = opt.value;
+      document.getElementById('nlFormat').value = item.sessionType || '1-on-1 Private';
+      document.getElementById('nlInstructions').value = item.instructions || '';
+    }
+
+    function resetLessonFormMode() {
+      const admin = isAdminUser();
+      document.getElementById('editingLessonId').value = '';
+      document.getElementById('cancelEditLessonBtn').classList.add('hidden');
+      document.getElementById('newTabEyebrow').textContent = admin ? 'Admin Dispatch' : 'Coach Logbook';
+      document.getElementById('newTabTitle').textContent = admin ? 'Assign Lesson' : 'Register Lesson';
+      document.getElementById('newLessonSubmitText').textContent = admin ? 'Assign Lesson' : 'Save Lesson';
+      document.getElementById('nlClient').value = '';
+      document.getElementById('nlPlayerContact').value = '';
+      document.getElementById('nlLocation').value = '';
+      document.getElementById('nlInstructions').value = '';
+      document.getElementById('nlDate').value = TODAY_ISO;
+    }
+
+    async function handleAdminDeleteLesson(lessonId) {
+      const res = await apiCall({ action: 'deleteLesson', callerEmail: appState.currentUser.email, lessonId });
+      if (!res.ok) { showToast('Error', res.error); return; }
+      closeLessonDetail();
+      showToast('Lesson Deleted');
+      refreshFromDatabase(false);
+    }
+
+    function selectFormSport(s) {
+      appState.formSport = s;
+      document.getElementById('sportBtnTennis').className = s === 'TENNIS' ? 'py-2.5 rounded-xl text-[13.5px] font-bold bg-[#024982] text-white transition' : 'py-2.5 rounded-xl text-[13.5px] font-bold text-sub transition';
+      document.getElementById('sportBtnPadel').className = s === 'PADEL' ? 'py-2.5 rounded-xl text-[13.5px] font-bold bg-[#E11D38] text-white transition' : 'py-2.5 rounded-xl text-[13.5px] font-bold text-sub transition';
+    }
+
+    function selectDurationChip(m) {
+      appState.formDuration = m;
+      document.getElementById('durationReadoutLabel').textContent = `${m} mins`;
+      document.querySelectorAll('.dur-chip').forEach(b => {
+        b.className = Number(b.dataset.dur) === m ? 'dur-chip py-2.5 rounded-xl text-[13px] font-semibold bg-[#024982] text-white' : 'dur-chip py-2.5 rounded-xl text-[13px] font-semibold surface-subtle text-sub';
+      });
+    }
+
+    async function submitLessonForm(e) {
+      e.preventDefault();
+      const admin = isAdminUser();
+      const editingId = document.getElementById('editingLessonId').value;
+      const sel = document.getElementById('nlAssignedCoach');
+      const opt = sel.options[sel.selectedIndex];
+
+      const coachName = admin && opt ? opt.dataset.name : appState.currentUser.name;
+      const coachEmail = admin && opt ? opt.value : appState.currentUser.email;
+      const coachPhone = admin && opt ? opt.dataset.phone : '';
+
+      const lessonPayload = {
+        id: editingId || '',
+        sport: appState.formSport,
+        clientName: document.getElementById('nlClient').value.trim(),
+        playerContact: document.getElementById('nlPlayerContact').value.trim(),
+        location: document.getElementById('nlLocation').value.trim(),
+        date: document.getElementById('nlDate').value,
+        time: document.getElementById('nlTime').value,
+        duration: appState.formDuration,
+        coachEmail,
+        coach: coachName,
+        sessionType: admin ? document.getElementById('nlFormat').value : '',
+        instructions: admin ? document.getElementById('nlInstructions').value.trim() : ''
+      };
+
+      const btn = document.getElementById('newLessonSubmitBtn');
+      btn.disabled = true;
+      try {
+        const res = await apiCall({ action: 'saveLesson', callerEmail: appState.currentUser.email, lesson: lessonPayload });
+        if (!res.ok) { showToast('Save Failed', res.error); return; }
+
+        const wantWa = admin && document.getElementById('nlSendWhatsappCheck').checked;
+        resetLessonFormMode();
+        switchTab('home');
+
+        if (wantWa) {
+          const waMsg = `*High Performance — ${editingId ? 'Updated' : 'New'} ${lessonPayload.sport} Lesson*\nHi ${coachName}, session assigned:\nPlayer: *${lessonPayload.clientName}*\nDate: ${formatShortDate(lessonPayload.date)} at ${formatTime12(lessonPayload.time)} (${lessonPayload.duration}m)\nCourt: ${lessonPayload.location}${lessonPayload.instructions ? '\nBrief: ' + lessonPayload.instructions : ''}`;
+          offerWhatsAppStrip(coachName, res.coachPhone || coachPhone, waMsg, `${lessonPayload.clientName} • ${formatShortDate(lessonPayload.date)}`);
+        }
+        showToast(editingId ? 'Lesson Updated' : 'Lesson Saved');
+        await refreshFromDatabase(false);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    /* ==================== BROADCAST CHAT ==================== */
+    function renderBroadcastChat() {
+      const box = document.getElementById('broadcastChatStream');
+      if (!box) return;
+      const myEmail = appState.currentUser ? appState.currentUser.email.toLowerCase() : '';
+      box.innerHTML = appState.chat.length === 0
+        ? `<p class="text-center text-[13px] text-mute py-12">No broadcast messages yet.</p>`
+        : appState.chat.map(m => {
+            const me = String(m.senderEmail || '').toLowerCase() === myEmail;
+            const tm = m.createdAt ? new Date(m.createdAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '';
+            return me
+              ? `<div class="flex flex-col items-end"><div class="max-w-[80%] rounded-2xl rounded-br-xs bg-[#024982] text-white px-4 py-2.5"><p class="text-[13.5px]">${esc(m.text)}</p></div><span class="text-[10.5px] text-mute mt-1">You &bull; ${esc(tm)}</span></div>`
+              : `<div class="flex flex-col items-start"><span class="text-[11px] font-semibold text-sub mb-1">${esc(m.senderName)} &bull; ${esc(tm)}</span><div class="max-w-[80%] rounded-2xl rounded-bl-xs surface-solid border border-hairline px-4 py-2.5"><p class="text-[13.5px] text-main">${esc(m.text)}</p></div></div>`;
+          }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function sendBroadcastMessage(e) {
+      e.preventDefault();
+      const inp = document.getElementById('broadcastChatInput');
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = '';
+      appState.chat.push({ id: 'TMP', senderName: appState.currentUser.name, senderEmail: appState.currentUser.email, role: appState.currentUser.role, text, createdAt: new Date().toISOString() });
+      renderBroadcastChat();
+      await apiCall({ action: 'sendChat', senderName: appState.currentUser.name, senderEmail: appState.currentUser.email, role: appState.currentUser.role, text });
+      pollBroadcastChat(false);
+    }
+
+    async function pollBroadcastChat(manual = false) {
+      if (!appState.currentUser) return;
+      const res = await apiCall({ action: 'getChat' });
+      if (res.ok && Array.isArray(res.chat)) {
+        if (res.chat.length > appState.lastSeenChatCount && appState.activeTab !== 'chat') {
+          document.getElementById('navChatBadge').classList.remove('hidden');
+        }
+        appState.chat = res.chat;
+        if (appState.activeTab === 'chat') appState.lastSeenChatCount = res.chat.length;
+        renderBroadcastChat();
+        if (manual) showToast('Chat Refreshed');
+      }
+    }
+
+    /* ==================== REPORTS & EXECUTIVE LETTERHEAD PDF ==================== */
+    function setReportPreset(p) {
+      appState.reportPreset = p;
+      document.querySelectorAll('.rep-pill').forEach(b => (b.className = 'rep-pill shrink-0 px-3.5 py-1.5 rounded-full text-[12px] font-semibold surface-subtle text-sub'));
+      const activeBtn = document.getElementById(`repPreset_${p}`);
+      if (activeBtn) activeBtn.className = 'rep-pill shrink-0 px-3.5 py-1.5 rounded-full text-[12px] font-semibold bg-[#024982] text-white';
+
+      const f = document.getElementById('repFromDate'), t = document.getElementById('repToDate');
+      if (p === '7days') { f.value = shiftIsoDate(-7); t.value = shiftIsoDate(7); }
+      else if (p === 'month') { f.value = TODAY_ISO.slice(0, 7) + '-01'; t.value = TODAY_ISO.slice(0, 7) + '-31'; }
+      else if (p === 'all') { f.value = '2024-01-01'; t.value = '2028-12-31'; }
+      renderReportsTab();
+    }
+    function onCustomRangeEdit() { appState.reportPreset = 'range'; renderReportsTab(); }
+    function setReportSport(s) {
+      appState.reportSport = s;
+      ['ALL', 'TENNIS', 'PADEL'].forEach(k => (document.getElementById(`repSport_${k}`).className = k === s ? 'px-2.5 py-1 rounded-lg bg-[#024982] text-white' : 'px-2.5 py-1 rounded-lg text-sub'));
+      renderReportsTab();
+    }
+
+    function getFilteredReportLessons() {
+      const f = document.getElementById('repFromDate').value;
+      const t = document.getElementById('repToDate').value;
+      const kw = document.getElementById('reportKeywordSearch').value.trim().toLowerCase();
+      const cf = isAdminUser() ? document.getElementById('adminFilterCoach').value : 'ALL';
+      const pf = isAdminUser() ? document.getElementById('adminFilterPlayer').value : 'ALL';
+      return getVisibleLessons()
+        .filter(i => appState.reportSport === 'ALL' || i.sport === appState.reportSport)
+        .filter(i => (!f || !i.date || i.date >= f) && (!t || !i.date || i.date <= t))
+        .filter(i => cf === 'ALL' || i.coach === cf)
+        .filter(i => pf === 'ALL' || i.clientName === pf)
+        .filter(i => !kw || `${i.clientName} ${i.coach} ${i.location}`.toLowerCase().includes(kw))
+        .sort((a, b) => `${b.date}T${b.time}`.localeCompare(`${a.date}T${a.time}`));
+    }
+
+    function renderReportsTab() {
+      const list = getFilteredReportLessons();
+      const cnt = list.length;
+      const mins = list.reduce((s, l) => s + Number(l.duration || 60), 0);
+      const tCnt = list.filter(l => l.sport === 'TENNIS').length;
+      const pCnt = cnt - tCnt;
+      const tPct = cnt ? Math.round((tCnt / cnt) * 100) : 0;
+      const pPct = cnt ? 100 - tPct : 0;
+
+      document.getElementById('letterheadPeriodLabel').textContent =
+        appState.reportPreset === 'all' ? 'All Recorded Dates' : `${document.getElementById('repFromDate').value} → ${document.getElementById('repToDate').value}`;
+
+      animateValue('repKpiLessons', cnt, 0);
+      animateValue('repKpiHours', mins / 60, 1);
+      document.getElementById('repKpiSplit').textContent = cnt ? `${tPct}/${pPct}%` : '0/0%';
+
+      const buckets = [0, 1, 2, 3, 4].map(i => ({ label: `W${i + 1}`, t: 0, p: 0 }));
+      list.forEach(i => {
+        const idx = Math.min(4, Math.floor(((parseInt((i.date || '').slice(8, 10), 10) || 1) - 1) / 7));
+        const h = Number(i.duration || 60) / 60;
+        if (i.sport === 'PADEL') buckets[idx].p += h; else buckets[idx].t += h;
+      });
+      const maxB = Math.max(2, ...buckets.map(b => b.t + b.p));
+      document.getElementById('activityBarChartContainer').innerHTML = `<div class="flex items-end justify-between gap-3">${buckets.map((b, i) => {
+        const tH = Math.round((b.t / maxB) * 96), pH = Math.round((b.p / maxB) * 96);
+        return `<div class="flex-1 flex flex-col items-center"><span class="text-[11px] font-semibold text-mute mb-1.5 tabular-nums">${(b.t + b.p) > 0 ? (b.t + b.p).toFixed(1) + 'h' : '—'}</span><div class="w-9 h-[104px] rounded-xl flex flex-col justify-end p-1" style="background:var(--chart-track)"><div class="bar-grow flex flex-col justify-end w-full" style="animation-delay:${i * 60}ms">${pH ? `<div style="height:${Math.max(pH, 6)}px" class="w-full rounded-t-md bg-[#E11D38]"></div>` : ''}${tH ? `<div style="height:${Math.max(tH, 6)}px" class="w-full ${pH ? 'mt-0.5 rounded-b-md' : 'rounded-md'} bg-[#024982]"></div>` : ''}</div></div><span class="text-[11px] font-medium text-sub mt-2">${b.label}</span></div>`;
+      }).join('')}</div>`;
+
+      if (isAdminUser()) {
+        const map = {};
+        list.forEach(l => (map[l.coach || 'Coach'] = (map[l.coach || 'Coach'] || 0) + Number(l.duration || 60) / 60));
+        const entries = Object.entries(map).sort((a, b) => b[1] - a[1]);
+        const maxC = Math.max(1, ...entries.map(e => e[1]));
+        document.getElementById('adminCoachBarsList').innerHTML = entries.length === 0
+          ? `<p class="text-[13px] text-mute">No coach hours in range.</p>`
+          : entries.map(([c, h]) => `<div class="space-y-1.5"><div class="flex justify-between text-[13px]"><span class="font-semibold text-main">${esc(c)}</span><span class="font-bold text-brand-navy tabular-nums">${h.toFixed(1)} hrs</span></div><div class="h-2.5 rounded-full overflow-hidden" style="background:var(--chart-track)"><div class="h-full rounded-full bg-[#024982]" style="width:${Math.round((h / maxC) * 100)}%;transition:width .6s ease"></div></div></div>`).join('');
+      }
+
+      document.getElementById('repHistoryCount').textContent = `${cnt} session${cnt === 1 ? '' : 's'}`;
+      document.getElementById('reportsHistoryList').innerHTML = cnt === 0
+        ? `<p class="py-8 text-center text-[13px] text-mute">No matching sessions found.</p>`
+        : list.map(i => `
+            <div onclick="openLessonDetail('${esc(i.id)}')" class="py-3.5 first:pt-1 last:pb-1 flex justify-between items-center cursor-pointer group">
+              <div class="min-w-0 pr-3">
+                <p class="font-display font-bold text-[14px] text-main truncate group-hover:text-brand-navy">${esc(i.clientName)}</p>
+                <p class="text-[12px] text-sub truncate mt-0.5">${esc(i.sport)} &bull; ${esc(i.location)} (${i.duration}m)${isAdminUser() ? ` &bull; ${esc(i.coach)}` : ''}</p>
+              </div>
+              <div class="text-right shrink-0 tabular-nums">
+                <p class="font-semibold text-[12.5px] text-main">${formatShortDate(i.date)}</p>
+                <p class="text-[11px] text-mute mt-0.5">${formatTime12(i.time)}</p>
+              </div>
+            </div>
+          `).join('');
+    }
+
+    /* ==================== EXECUTIVE LETTERHEAD PDF WITH LOGO ==================== */
+    async function exportLetterheadPDF() {
+      const rows = getFilteredReportLessons();
+      if (!rows.length) {
+        showToast('No Sessions', 'Select a range with lessons before exporting.');
+        return;
+      }
+      if (!window.jspdf || !window.jspdf.jsPDF) { window.print(); return; }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4' });
+      const pageW = doc.internal.pageSize.getWidth();
+      const pageH = doc.internal.pageSize.getHeight();
+
+      const totalMins = rows.reduce((s, r) => s + Number(r.duration || 60), 0);
+      const totalHrs = (totalMins / 60).toFixed(1);
+      const tennisCnt = rows.filter(r => r.sport === 'TENNIS').length;
+      const padelCnt = rows.length - tennisCnt;
+      const coachFilterVal = isAdminUser() ? document.getElementById('adminFilterCoach').value : appState.currentUser.name;
+      const scopeLabel = isAdminUser()
+        ? (coachFilterVal === 'ALL' ? 'All Academy Coaches (Master Report)' : `Coach: ${coachFilterVal}`)
+        : `Coach: ${appState.currentUser.name} (${appState.currentUser.email})`;
+      const periodText = appState.reportPreset === 'all'
+        ? 'All Recorded Sessions'
+        : `${document.getElementById('repFromDate').value} to ${document.getElementById('repToDate').value}`;
+      const generatedDate = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      const refCode = 'HP-' + Date.now().toString().slice(-6);
+
+      // Top Navy Accent Bar
+      doc.setFillColor(2, 73, 130);
+      doc.rect(0, 0, pageW, 8, 'F');
+
+      // Academy Logo on Crisp White Letterhead
+      let textStartX = 44;
+      if (cachedLogoPngDataUrl) {
+        doc.addImage(cachedLogoPngDataUrl, 'PNG', 44, 26, 46, 46);
+        textStartX = 102;
+      }
+
+      // Letterhead Organization Title
+      doc.setTextColor(15, 23, 42);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(18);
+      doc.text('HIGH PERFORMANCE', textStartX, 46);
+
+      doc.setTextColor(2, 73, 130);
+      doc.setFontSize(9.5);
+      doc.text('TENNIS & PADEL ACADEMY  •  OFFICIAL COACHING LEDGER', textStartX, 62);
+
+      // Right-Aligned Official Document Tag
+      doc.setTextColor(100, 116, 139);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8.5);
+      doc.text(`Ref: ${refCode}`, pageW - 44, 42, { align: 'right' });
+      doc.text(`Issued: ${generatedDate}`, pageW - 44, 56, { align: 'right' });
+
+      // Crisp Double Letterhead Divider Rule (Navy + Crimson Accent)
+      doc.setDrawColor(2, 73, 130);
+      doc.setLineWidth(1.5);
+      doc.line(44, 86, pageW - 44, 86);
+      doc.setDrawColor(225, 29, 56);
+      doc.setLineWidth(1.5);
+      doc.line(44, 86, 135, 86);
+
+      // Metadata Block (Prepared For / Period / Discipline)
+      doc.setFontSize(9.5);
+      doc.setTextColor(71, 85, 105);
+      doc.setFont('helvetica', 'bold');
+      doc.text('Report Scope:', 44, 108);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(15, 23, 42);
+      doc.text(scopeLabel, 120, 108);
+
+      doc.setTextColor(71, 85, 105);
+      doc.setFont('helvetica', 'bold');
+      doc.text('Reporting Period:', 44, 124);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(15, 23, 42);
+      doc.text(`${periodText}   |   Discipline: ${appState.reportSport}`, 136, 124);
+
+      // Executive Summary KPI Box
+      doc.setFillColor(246, 249, 253);
+      doc.setDrawColor(226, 232, 240);
+      doc.setLineWidth(0.8);
+      doc.roundedRect(44, 140, pageW - 88, 52, 8, 8, 'FD');
+
+      const colW = (pageW - 88) / 4;
+      const kpis = [
+        { label: 'TOTAL SESSIONS', val: String(rows.length) },
+        { label: 'TOTAL COURT HOURS', val: `${totalHrs} hrs` },
+        { label: 'TENNIS SESSIONS', val: String(tennisCnt) },
+        { label: 'PADEL SESSIONS', val: String(padelCnt) }
+      ];
+      kpis.forEach((k, idx) => {
+        const x = 58 + idx * colW;
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(7.5);
+        doc.setTextColor(100, 116, 139);
+        doc.text(k.label, x, 159);
+        doc.setFontSize(13.5);
+        doc.setTextColor(idx === 1 ? 2 : 15, idx === 1 ? 73 : 23, idx === 1 ? 130 : 42);
+        doc.text(k.val, x, 178);
+      });
+
+      // Detailed Ledger Table
+      doc.autoTable({
+        startY: 208,
+        margin: { left: 44, right: 44, bottom: 54 },
+        head: [['Date', 'Time', 'Discipline', 'Player / Client', 'Coach', 'Court / Location', 'Duration']],
+        body: rows.map(r => [
+          r.date,
+          formatTime12(r.time),
+          r.sport,
+          r.clientName,
+          r.coach,
+          r.location,
+          `${r.duration} mins`
+        ]),
+        theme: 'grid',
+        headStyles: {
+          fillColor: [2, 73, 130],
+          textColor: [255, 255, 255],
+          fontStyle: 'bold',
+          fontSize: 8.8,
+          cellPadding: 7
+        },
+        bodyStyles: {
+          textColor: [15, 23, 42],
+          fontSize: 8.6,
+          cellPadding: 6.5
+        },
+        alternateRowStyles: {
+          fillColor: [249, 251, 254]
+        },
+        styles: {
+          lineColor: [226, 232, 240],
+          lineWidth: 0.5
+        }
+      });
+
+      // Official Footer on Every Page
+      const totalPages = doc.internal.getNumberOfPages();
+      for (let p = 1; p <= totalPages; p++) {
+        doc.setPage(p);
+        doc.setDrawColor(226, 232, 240);
+        doc.setLineWidth(0.7);
+        doc.line(44, pageH - 38, pageW - 44, pageH - 38);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8);
+        doc.setTextColor(148, 163, 184);
+        doc.text('High Performance — Tennis & Padel Academy  •  Verified System Report', 44, pageH - 24);
+        doc.text(`Page ${p} of ${totalPages}`, pageW - 44, pageH - 24, { align: 'right' });
+      }
+
+      doc.save(`High-Performance-Report-${TODAY_ISO}.pdf`);
+      showToast('PDF Report Downloaded', 'Formatted with official academy letterhead.');
+    }
+
+    /* ==================== ADMIN COACH MANAGEMENT & NOTIFICATIONS ==================== */
+    function openNotifyCoachModal(preEmail = '') {
+      document.getElementById('notifPopover').classList.add('hidden');
+      const sel = document.getElementById('notifTargetSelect');
+      const coachesOnly = appState.coaches.filter(c => c.email !== appState.currentUser.email);
+      sel.innerHTML = `<option value="ALL" data-name="All Coaches" data-phone="">All Coaches (${coachesOnly.length})</option>` +
+        coachesOnly.map(c => `<option value="${esc(c.email)}" data-name="${esc(c.name)}" data-phone="${esc(c.phone || '')}">${esc(c.name)}</option>`).join('');
+      if (preEmail) sel.value = preEmail;
+      document.getElementById('notifyCoachModal').classList.remove('hidden');
+    }
+    function closeNotifyCoachModal() { document.getElementById('notifyCoachModal').classList.add('hidden'); }
+
+    async function submitCoachNotification(e) {
+      e.preventDefault();
+      const sel = document.getElementById('notifTargetSelect');
+      const opt = sel.options[sel.selectedIndex];
+      const targetEmail = sel.value;
+      const targetName = opt ? opt.dataset.name : 'Coach';
+      const targetPhone = opt ? opt.dataset.phone : '';
+      const title = document.getElementById('notifTitleInput').value.trim();
+      const message = document.getElementById('notifMessageInput').value.trim();
+      const sendEmailCopy = document.getElementById('notifEmailCopyCheck').checked;
+      const openWa = document.getElementById('notifWhatsappCheck').checked;
+
+      const btn = document.getElementById('notifSendSubmitBtn');
+      btn.disabled = true;
+      try {
+        const res = await apiCall({
+          action: 'sendNotification',
+          callerRole: appState.currentUser.role,
+          targetEmail,
+          targetName,
+          title,
+          message,
+          sender: appState.currentUser.name,
+          sendEmailCopy
+        });
+        if (!res.ok) { showToast('Error', res.error); return; }
+        document.getElementById('notifTitleInput').value = '';
+        document.getElementById('notifMessageInput').value = '';
+        closeNotifyCoachModal();
+        showToast('Notification Sent');
+
+        if (openWa && targetEmail !== 'ALL') {
+          window.open(buildWhatsAppUrl(targetPhone, `*High Performance — ${title}*\nHi ${targetName}, ${message}`), '_blank');
+        }
+        refreshFromDatabase(false);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function handleAdminAddCoach(e) {
+      e.preventDefault();
+      const name = document.getElementById('newCoachName').value.trim();
+      const email = document.getElementById('newCoachEmail').value.trim();
+      const phone = document.getElementById('newCoachPhone').value.trim();
+      const res = await apiCall({ action: 'addCoach', callerRole: appState.currentUser.role, name, email, phone });
+      if (!res.ok) { showToast('Error', res.error); return; }
+      document.getElementById('newCoachName').value = '';
+      document.getElementById('newCoachEmail').value = '';
+      document.getElementById('newCoachPhone').value = '';
+      showToast('Coach Added', `${name} can now set their PIN on login.`);
+      refreshFromDatabase(false);
+    }
+
+    function renderAdminRoster() {
+      if (!isAdminUser()) return;
+      document.getElementById('adminCoachRosterList').innerHTML = appState.coaches.map(c => `
+        <div class="px-3.5 py-3 rounded-2xl surface-subtle flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="font-semibold text-[13.5px] text-main truncate">${esc(c.name)}</p>
+            <p class="text-[11.5px] text-sub truncate">${esc(c.email)}</p>
+          </div>
+          <button type="button" onclick="openNotifyCoachModal('${esc(c.email)}')" class="px-3 py-1.5 rounded-xl surface-solid border border-hairline text-[11.5px] font-semibold text-brand-navy shrink-0">
+            Notify
+          </button>
+        </div>
+      `).join('');
+    }
+
+    async function handleUpdateCredentials(e) {
+      e.preventDefault();
+      const newName = document.getElementById('profNameInput').value.trim();
+      const newPhone = document.getElementById('profPhoneInput').value.trim();
+      const newPin = document.getElementById('profPinInput').value.trim();
+      if (newPin && !PIN_REGEX.test(newPin)) { showToast('Invalid PIN', 'Use 4 to 6 letters or numbers.'); return; }
+
+      const res = await apiCall({ action: 'updateCredentials', email: appState.currentUser.email, newName, newPhone, newPin });
+      if (!res.ok) { showToast('Error', res.error); return; }
+      appState.currentUser = { ...appState.currentUser, name: res.user.name, phone: res.user.phone };
+      localStorage.setItem('hp_session_user', JSON.stringify(appState.currentUser));
+      document.getElementById('profPinInput').value = '';
+      configureRoleUI();
+      showToast('Profile Updated');
+      refreshFromDatabase(false);
+    }
+
+    /* ==================== NOTIFICATIONS, THEME & NAV ==================== */
+    function renderNotifications() {
+      const dot = document.getElementById('notifDot');
+      dot.classList.toggle('hidden', !appState.notifications.some(n => n.unread));
+      const box = document.getElementById('notifItemsContainer');
+      box.innerHTML = appState.notifications.length === 0
+        ? `<p class="p-5 text-[12.5px] text-mute text-center">No notifications yet.</p>`
+        : appState.notifications.map(n => `
+            <div class="px-4 py-3.5 ${n.unread ? 'bg-[#024982]/5' : ''}">
+              <p class="font-display font-bold text-[13px] text-main">${esc(n.title)}</p>
+              <p class="text-[12px] text-sub mt-0.5">${esc(n.meta)}</p>
+            </div>
+          `).join('');
+    }
+
+    function toggleNotifPopover(e) {
+      e.stopPropagation();
+      document.getElementById('notifPopover').classList.toggle('hidden');
+    }
+
+    async function markNotificationsRead() {
+      appState.notifications.forEach(n => (n.unread = false));
+      renderNotifications();
+      if (appState.currentUser) await apiCall({ action: 'markNotifsRead', email: appState.currentUser.email });
+    }
+
+    function switchTab(tabKey) {
+      appState.activeTab = tabKey;
+      ['home', 'new', 'chat', 'reports', 'profile'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabKey);
+        const btn = document.getElementById(`navBtn-${t}`);
+        btn.style.background = t === tabKey ? 'var(--brand-navy-tint)' : 'transparent';
+        btn.style.color = t === tabKey ? 'var(--brand-navy-text)' : 'var(--text-muted)';
+      });
+      if (tabKey === 'chat') {
+        appState.lastSeenChatCount = appState.chat.length;
+        document.getElementById('navChatBadge').classList.add('hidden');
+        renderBroadcastChat();
+      }
+      if (tabKey === 'reports') renderReportsTab();
+      if (tabKey === 'home') renderHomeTab();
+    }
+
+    function applyTheme(m) {
+      appState.theme = m;
+      localStorage.setItem('hp_theme', m);
+      document.documentElement.setAttribute('data-theme', m);
+      const lBtn = document.getElementById('themeBtnLight');
+      const dBtn = document.getElementById('themeBtnDark');
+      if (lBtn && dBtn) {
+        lBtn.className = m === 'light' ? 'px-3 py-1 rounded-lg bg-[#024982] text-white' : 'px-3 py-1 rounded-lg text-sub';
+        dBtn.className = m === 'dark' ? 'px-3 py-1 rounded-lg bg-[#024982] text-white' : 'px-3 py-1 rounded-lg text-sub';
+      }
+      if (appState.currentUser) switchTab(appState.activeTab);
+    }
+
+    function toggleSearchSheet() {
+      const d = document.getElementById('searchDrawer');
+      d.classList.toggle('hidden');
+      if (!d.classList.contains('hidden')) document.getElementById('globalSearchInput').focus();
+    }
+    function closeSearchSheet() {
+      document.getElementById('globalSearchInput').value = '';
+      document.getElementById('globalSearchResults').classList.add('hidden');
+      document.getElementById('searchDrawer').classList.add('hidden');
+    }
+    function renderGlobalSearch(q) {
+      const s = q.trim().toLowerCase();
+      const box = document.getElementById('globalSearchResults');
+      if (!s) { box.classList.add('hidden'); return; }
+      const m = getVisibleLessons().filter(l => `${l.clientName} ${l.coach} ${l.location} ${l.sport}`.toLowerCase().includes(s));
+      box.classList.remove('hidden');
+      box.innerHTML = m.length === 0
+        ? `<p class="p-4 text-[12.5px] text-mute text-center">No matches.</p>`
+        : m.map(i => `<button type="button" onclick="openLessonDetail('${esc(i.id)}');closeSearchSheet();" class="w-full px-4 py-3 text-left flex justify-between items-center"><span class="font-semibold text-[13px] text-main">${esc(i.clientName)} (${esc(i.sport)})</span><span class="text-[12px] text-brand-navy">${formatShortDate(i.date)}</span></button>`).join('');
+    }
+
+    function openApiConfigModal() {
+      document.getElementById('gasUrlInput').value = appState.apiUrl;
+      document.getElementById('apiConfigModal').classList.remove('hidden');
+    }
+    function closeApiConfigModal() { document.getElementById('apiConfigModal').classList.add('hidden'); }
+    function saveApiConfigUrl() {
+      appState.apiUrl = document.getElementById('gasUrlInput').value.trim();
+      localStorage.setItem('hp_gas_url', appState.apiUrl);
+      closeApiConfigModal();
+      showToast('Database URL Saved');
+      if (appState.currentUser) refreshFromDatabase(true);
+    }
+    function clearApiConfigUrl() {
+      appState.apiUrl = '';
+      localStorage.removeItem('hp_gas_url');
+      document.getElementById('gasUrlInput').value = '';
+      closeApiConfigModal();
+      showToast('Sandbox Mode');
+    }
+
+    document.addEventListener('click', (e) => {
+      const pop = document.getElementById('notifPopover');
+      const btn = document.getElementById('headerNotifBtn');
+      if (pop && !pop.classList.contains('hidden') && !pop.contains(e.target) && !btn.contains(e.target)) {
+        pop.classList.add('hidden');
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme(appState.theme);
+      prepareLogoAssets();
+      document.getElementById('nlDate').value = TODAY_ISO;
+
+      const saved = localStorage.getItem('hp_session_user');
+      if (saved) {
+        try { completeSessionLogin(JSON.parse(saved)); } catch (e) {}
+      }
+    });
+  </script>
+</body>
+</html>
