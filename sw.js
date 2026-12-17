@@ -3,7 +3,7 @@ const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  'https://misse-a.github.io/kesflow/kesflow-logo.svg'
+  'https://misse-a.github.io/high-performance/mainlogo.svg'
 ];
 
 self.addEventListener('install', (event) => {
