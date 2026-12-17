@@ -1,23 +1,25 @@
 {
-  "name": "High Performance",
-  "short_name": "HighPerf",
-  "start_url": "/high-performance/",
-  "scope": "/high-performance/",
+  "name": "High Performance Tennis — Coach Portal",
+  "short_name": "High Perf",
+  "description": "Session scheduling, work hours tracking, and team dispatch for High Performance Tennis & Padel coaches.",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "orientation": "portrait",
+  "background_color": "#F5F7FA",
+  "theme_color": "#164B78",
   "icons": [
     {
       "src": "https://misse-a.github.io/high-performance/favicon.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     },
     {
       "src": "https://misse-a.github.io/high-performance/favicon.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
