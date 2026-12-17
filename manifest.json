@@ -1,16 +1,16 @@
 {
-  "name": "High Performance — Tennis & Padel",
-  "short_name": "High Perf",
-  "description": "High Performance Tennis & Padel Coaching, Dispatch & Analytics",
+  "name": "High Performance Tennis — Coach Portal",
+  "short_name": "High Performance",
+  "description": "Session scheduling, work hours tracking, and team dispatch for High Performance Tennis & Padel coaches.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#032440",
-  "theme_color": "#024982",
+  "background_color": "#F5F7FA",
+  "theme_color": "#164B78",
   "icons": [
     {
-      "src": "https://misse-a.github.io/kesflow/kesflow-logo.svg",
+      "src": "https://misse-a.github.io/high-performance/mainlogo.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
