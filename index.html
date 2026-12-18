@@ -56,12 +56,10 @@
     <aside id="pwaInstallBanner" class="install-banner hidden" aria-label="Install Application">
       <div class="install-banner__inner">
         <div class="install-banner__brand">
-          <div class="logo-circle-badge logo-circle-badge--sm">
-            <img src="https://misse-a.github.io/high-performance/mainlogo.svg" alt="High Performance Logo" />
-          </div>
+         
           <div style="min-width: 0;">
             <p class="install-banner__title truncate">Install High Performance APP</p>
-            <p id="pwaBannerSub" class="install-banner__sub truncate">Standalone app icon for your device</p>
+            <p id="pwaBannerSub" class="install-banner__sub truncate">Install to enjoy full experience</p>
           </div>
         </div>
         <div class="install-banner__actions">
@@ -836,6 +834,16 @@
               Sign Out
             </button>
           </div>
+          <!-- Standalone Download App Card (hidden once installed as standalone app) -->
+<div id="profileDownloadAppCard" class="premium-card card-header-row">
+  <div>
+    <h2 class="card-title">Download High Performance APP</h2>
+    <p class="card-subtitle">Install for best experience</p>
+  </div>
+  <button type="button" onclick="triggerPwaInstall()" class="btn btn--sm btn--primary">
+    Download
+  </button>
+</div>
 
           <!-- Admin Dispatch Alert -->
           <div id="adminNotifyCoachCard" class="premium-card card-header-row hidden">
@@ -1021,6 +1029,7 @@
               Database Connection Settings
             </button>
           </div>
+          
         </section>
       </main>
 
