@@ -513,7 +513,7 @@ async function prepareLogoAssets() {
   } catch (e) {}
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+    navigator.serviceWorker.register('https://misse-a.github.io/high-performance/sw.js').catch(() => {});
   }
 
   if (isAppInstalledStandalone()) return;
