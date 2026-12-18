@@ -385,6 +385,7 @@ function handleLogoSecretTap() {
   logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 900);
   if (logoTapCount >= 3) {
     logoTapCount = 0;
+    if (appState.currentUser && !isAdminUser()) return;
     openApiConfigModal();
   }
 }
@@ -474,8 +475,10 @@ function isAppInstalledStandalone() {
 
 function syncInstallVisibility() {
   const installed = isAppInstalledStandalone();
+  const profileCard = document.getElementById('profileDownloadAppCard');
   const profileRow = document.getElementById('profileInstallAppRow');
   const topBanner = document.getElementById('pwaInstallBanner');
+  if (profileCard) profileCard.classList.toggle('hidden', installed);
   if (profileRow) profileRow.classList.toggle('hidden', installed);
   if (installed && topBanner) topBanner.classList.add('hidden');
 }
@@ -489,7 +492,6 @@ async function prepareLogoAssets() {
     showToast('High Performance APP Installed', 'Find its logo icon in your app menu or home screen.');
   });
 
-  // Render PNG copy of SVG logo once for jsPDF letterhead embedding (keeps ./manifest.json intact)
   try {
     const img = new Image();
     img.crossOrigin = 'anonymous';
@@ -513,7 +515,7 @@ async function prepareLogoAssets() {
   } catch (e) {}
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    navigator.serviceWorker.register('https://misse-a.github.io/high-performance/sw.js').catch(() => {});
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
 
   if (isAppInstalledStandalone()) return;
@@ -1419,6 +1421,9 @@ function configureRoleUI() {
   document.getElementById('adminAddCoachCard').classList.toggle('hidden', !admin);
   document.getElementById('adminCoachLeaderboardCard').classList.toggle('hidden', !admin);
 
+  const dbWrap = document.getElementById('adminDbSettingsWrap');
+  if (dbWrap) dbWrap.classList.toggle('hidden', !admin);
+
   document.getElementById('repUnifiedSearchLabel').textContent = admin
     ? 'Filter by Player, Coach, or Court'
     : 'Filter by Player or Court';
@@ -1852,7 +1857,6 @@ async function submitLessonForm(e) {
     switchTab('home');
     showToast(editingId ? 'Lesson Updated' : (admin ? 'Lesson Assigned' : 'Session Logged'));
 
-    // Natural post-assign WhatsApp popup strictly for Admins
     if (admin) {
       openWhatsappForwardModal(coachName, res.coachPhone || coachPhone, waMsg);
     }
@@ -2586,6 +2590,10 @@ function applyTheme(mode) {
 }
 
 function openApiConfigModal() {
+  if (appState.currentUser && !isAdminUser()) {
+    showToast('Admin Only', 'Database connection settings are restricted.');
+    return;
+  }
   pushModalHistoryState();
   document.getElementById('gasUrlInput').value = appState.apiUrl;
   document.getElementById('apiConfigModal').classList.remove('hidden');
@@ -2596,6 +2604,7 @@ function closeApiConfigModal() {
 }
 
 function saveApiConfigUrl() {
+  if (appState.currentUser && !isAdminUser()) return;
   appState.apiUrl = document.getElementById('gasUrlInput').value.trim();
   localStorage.setItem('hp_gas_url', appState.apiUrl);
   lastDataFingerprint = '';
@@ -2606,6 +2615,7 @@ function saveApiConfigUrl() {
 }
 
 function clearApiConfigUrl() {
+  if (appState.currentUser && !isAdminUser()) return;
   appState.apiUrl = '';
   localStorage.removeItem('hp_gas_url');
   document.getElementById('gasUrlInput').value = '';
