@@ -318,43 +318,43 @@ textarea {
 /* ==========================================================================
    3. LOGO CIRCLE BADGE & TOP INSTALL BANNER
    ========================================================================== */
-
-.logo-circle-badge {
-  background-color: #FFFFFF;
-  border-radius: var(--radius-pill);
+.logo-circle-badge,
+.logo-circle-badge--sm,
+.logo-circle-badge--header,
+.logo-circle-badge--hero {
+  background: transparent;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  overflow: hidden;
+  overflow: visible;
+}
+
+.logo-circle-badge--sm {
+  width: 48px;
+  height: 48px;
+}
+
+.logo-circle-badge--header {
+  width: 60px;
+  height: 60px;
+}
+
+.logo-circle-badge--hero {
+  width: 132px;
+  height: 132px;
 }
 
 .logo-circle-badge img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-}
-
-.logo-circle-badge--sm {
-  width: 44px;
-  height: 44px;
-  padding: 5px;
-}
-
-.logo-circle-badge--header {
-  width: 48px;
-  height: 48px;
-  padding: 5px;
-  border: 2px solid rgba(255, 255, 255, 0.92);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
-}
-
-.logo-circle-badge--hero {
-  width: 96px;
-  height: 96px;
-  padding: 10px;
-  border: 2px solid rgba(22, 75, 120, 0.18);
-  box-shadow: 0 10px 26px -6px rgba(22, 75, 120, 0.22), 0 0 0 4px rgba(255, 255, 255, 0.65);
+  display: block;
 }
 
 .logo-fallback {
